@@ -734,6 +734,48 @@ function quoteCards() {
     .join("");
 }
 
+
+function regionalSection() {
+  const sel = (name, label) => `<div class="field"><label for="rq-${name}">${label}</label><select id="rq-${name}" data-rq="${name}"></select></div>`;
+  const fixed = (name, label, options) =>
+    `<div class="field"><label for="rq-${name}">${label}</label><select id="rq-${name}" data-rq="${name}">${options.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></div>`;
+  return `<section id="regional-quotes" class="regional" aria-labelledby="rq-title">
+    <p class="kicker">Public reference data, 2026</p>
+    <h2 id="rq-title">Regional HVAC reference prices: Midwest and East Coast</h2>
+    <p class="lede">Published 2026 prices, coupons, financing offers and cost guides for Peterman Brothers, One Hour Heating &amp; Air Conditioning and Williams Comfort Air, plus regional cost guides for the same areas. Every row links to its source.</p>
+    <div class="callout"><p><strong>This is public reference data, not a quote.</strong> Prices vary by home, equipment, venting, ductwork, permits and date. Coupons are amounts off, not prices. A monthly payment is not an installed price. The three companies named here publish few fixed installation prices; where they do not, the cost-guide rows give the regional range instead. <a href="/data/regional-quotes-2026.json">Read the raw data file</a>.</p></div>
+    <p data-rq-status class="fine">Loading the reference data…</p>
+    <noscript><p class="fine">The chart needs JavaScript. The full data set is at <a href="/data/regional-quotes-2026.json">/data/regional-quotes-2026.json</a>.</p></noscript>
+    <div data-rq-app hidden>
+      <div class="rq-filters" role="group" aria-label="Filter the reference data">
+        ${sel("region", "Region")}${sel("state", "State")}${sel("company", "Company")}${sel("job", "Job type")}${sel("month", "Month published or observed")}${sel("source", "Source type")}
+        ${fixed("scale", "Dollar scale", [["linear", "Linear"], ["log", "Logarithmic"]])}
+        ${fixed("sort", "Sort rows by", [["cost", "Cost, low to high"], ["cost_desc", "Cost, high to low"], ["company", "Company"], ["region", "Region and state"], ["job", "Job type"], ["date", "Date, newest first"]])}
+        ${fixed("group", "Group rows by", [["none", "No grouping"], ["company", "Company"], ["region", "Region"], ["job", "Job type"]])}
+        <div class="field rq-range"><label for="rq-minCost">Lowest amount: <output data-rq="minOut"></output></label><input id="rq-minCost" type="range" data-rq="minCost"></div>
+        <div class="field rq-range"><label for="rq-maxCost">Highest amount: <output data-rq="maxOut"></output></label><input id="rq-maxCost" type="range" data-rq="maxCost"></div>
+        <fieldset class="rq-kinds"><legend>Amount types to draw</legend>
+          <label class="choice"><input type="checkbox" data-rq-kind="price_range,price_point" checked> Prices and cost ranges</label>
+          <label class="choice"><input type="checkbox" data-rq-kind="discount_usd"> Coupon $ off amounts</label>
+          <label class="choice"><input type="checkbox" data-rq-kind="monthly_payment"> Monthly payments and memberships</label>
+        </fieldset>
+        <div class="actions"><button class="btn secondary" type="button" data-rq="reset">Reset filters</button><button class="btn secondary" type="button" data-rq="download">Download filtered CSV</button></div>
+      </div>
+      <p class="rq-summary" data-rq="summary" aria-live="polite"></p>
+      <div class="rq-legend" aria-hidden="true"><span><i class="sw sw-navy"></i> Company price or fee</span><span><i class="sw sw-red"></i> Coupon $ off</span><span><i class="sw sw-blue"></i> Regional cost guide</span><span><i class="sw sw-tick"></i> Guide average</span></div>
+      <div class="rq-chart-wrap"><svg data-rq="chart" role="img" preserveAspectRatio="xMinYMin meet"></svg></div>
+      <p class="fine" data-rq="chart-note"></p>
+      <p class="sr-only" data-rq="live" aria-live="polite"></p>
+      <div class="rq-table-wrap"><table class="rq-table">
+        <caption>Filtered reference entries. Select a row or a bar to highlight it.</caption>
+        <thead><tr><th scope="col">Company</th><th scope="col">Where</th><th scope="col">Region</th><th scope="col">Job</th><th scope="col">Amount</th><th scope="col">Source type</th><th scope="col">Date</th><th scope="col">What is included and conditions</th><th scope="col">Source</th></tr></thead>
+        <tbody data-rq="rows"></tbody>
+      </table></div>
+      <p class="fine">Dates: company and franchise pages carry no date, so they show the day they were read (2026-12-04). Cost guides show the date the publisher gives. Peterman Brothers and Williams Comfort Air publish no fixed installation price, and no customer-reported quotes are included because they could not be verified.</p>
+    </div>
+  </section>`;
+}
+
 pages.push({
   path: "/compare-quotes/",
   title: "Compare HVAC quotes side by side | No automatic winner",
@@ -751,6 +793,7 @@ pages.push({
     </div>
     <div id="compare-summary" class="results" aria-live="polite"></div>
     <p class="fine">The download labels every line as what you typed or as unknown. It is not an independent verification of the quotes.</p>
+    ${regionalSection()}
     ${feedback("compare-feedback", "quote-compare")}
     <h2>Usefulness on this server</h2>
     <div class="meter" data-meter><p>Loading counts…</p></div>

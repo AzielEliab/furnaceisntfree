@@ -6,3 +6,6 @@ data/
 *.log
 .DS_Store
 uploads/
+
+# Public reference data shipped with the site (the bare "data/" rule above is for local runtime data)
+!public/data/
