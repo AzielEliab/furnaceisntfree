@@ -499,3 +499,5 @@ document.querySelectorAll("form").forEach((form) => {
     }
   });
 });
+
+if (document.querySelector("#regional-quotes")) import("/js/regional-quotes.js");
