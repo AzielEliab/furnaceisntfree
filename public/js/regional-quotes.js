@@ -2,6 +2,7 @@ import {
   JOB_LABELS, SOURCE_LABELS, KIND_LABELS, MONTHS, amountText, csvEscape, emptyFilters, filterEntries, hasUsd,
   makeScale, monthOf, money, niceTicks, plottable, sortEntries, summarize, toCsv, uniqueSorted
 } from "/js/regional-core.js";
+import { consumerToChartEntries, CUSTOMER_SOURCE } from "/js/consumer-core.js";
 
 const root = document.querySelector("#regional-quotes");
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -31,6 +32,7 @@ function el(name, attrs = {}, text) {
 }
 
 function colorFor(entry) {
+  if (entry.source_type === CUSTOMER_SOURCE) return "#FFFFFF";
   if (entry.amount_kind === "discount_usd") return RED;
   if (entry.source_type === "cost_guide" || entry.source_type === "news_guide") return BLUE;
   return NAVY;
@@ -57,7 +59,14 @@ async function init() {
     status.textContent = "The reference data could not be loaded. Open /data/regional-quotes-2026.json to read it directly.";
     return;
   }
-  const entries = data.entries;
+  let customer = [];
+  try {
+    const res = await fetch("/data/consumer-quotes.json");
+    if (res.ok) customer = consumerToChartEntries(await res.json());
+  } catch {
+    customer = [];
+  }
+  const entries = [...data.entries, ...customer];
   const usdMax = Math.max(...entries.filter(hasUsd).map((e) => e.high));
   const fullMax = Math.ceil(usdMax / 1000) * 1000;
   const state = { ...emptyFilters(fullMax), scale: "linear", sort: "cost", group: "none", selected: null };
@@ -65,14 +74,16 @@ async function init() {
   const q = (name) => root.querySelector(`[data-rq="${name}"]`);
   const controls = {
     region: q("region"), state: q("state"), company: q("company"), job: q("job"), month: q("month"), source: q("source"),
-    sort: q("sort"), group: q("group"), scale: q("scale"), minCost: q("minCost"), maxCost: q("maxCost")
+    year: q("year"), sort: q("sort"), group: q("group"), scale: q("scale"), minCost: q("minCost"), maxCost: q("maxCost")
   };
   fill(controls.region, "All regions", uniqueSorted(entries, "region"));
   fill(controls.company, "All companies", uniqueSorted(entries, "company"));
   fill(controls.job, "All job types", uniqueSorted(entries, "job_type"), (v) => JOB_LABELS[v] || v);
   fill(controls.source, "All source types", uniqueSorted(entries, "source_type"), (v) => SOURCE_LABELS[v] || v);
   const months = [...new Set(entries.map((e) => monthOf(e.date)?.month).filter(Boolean))].sort((a, b) => a - b);
-  fill(controls.month, "All months (2026)", months, (m) => MONTHS[m - 1]);
+  fill(controls.month, "All months", months, (m) => MONTHS[m - 1]);
+  const years = [...new Set(entries.map((e) => monthOf(e.date)?.year).filter(Boolean))].sort((a, b) => b - a);
+  fill(controls.year, "All years", years);
   const refreshStates = () => {
     const pool = state.region ? entries.filter((e) => e.region === state.region) : entries;
     fill(controls.state, "All states", uniqueSorted(pool, "state"));
@@ -148,9 +159,11 @@ async function init() {
       g.append(svg("text", { x: left - 8, y: cy + 4, "text-anchor": "end", "font-size": 12, fill: "#14232d" }, label.length > 52 ? label.slice(0, 51) + "…" : label));
       const x1 = x(e.low), x2 = x(e.high), color = colorFor(e);
       if (e.low === e.high) {
-        g.append(svg("circle", { cx: x1, cy, r: 6, fill: color, stroke: NAVY, "stroke-width": 1.5 }));
+        const own = e.source_type === CUSTOMER_SOURCE;
+        g.append(svg("circle", { cx: x1, cy, r: own ? 6.5 : 6, fill: color, stroke: own ? RED : NAVY, "stroke-width": own ? 2.5 : 1.5 }));
       } else {
-        g.append(svg("rect", { x: x1, y: cy - 6, width: Math.max(3, x2 - x1), height: 12, rx: 2, fill: color, stroke: NAVY, "stroke-width": 1.25 }));
+        const own = e.source_type === CUSTOMER_SOURCE;
+        g.append(svg("rect", { x: x1, y: cy - 6, width: Math.max(3, x2 - x1), height: 12, rx: 2, fill: color, stroke: own ? RED : NAVY, "stroke-width": own ? 2.25 : 1.25 }));
         if (Number.isFinite(e.typical)) g.append(svg("line", { x1: x(e.typical), x2: x(e.typical), y1: cy - 9, y2: cy + 9, stroke: RED, "stroke-width": 2.5 }));
       }
       chart.append(g);
@@ -212,7 +225,7 @@ async function init() {
     if (key === "region") refreshStates();
     render();
   });
-  for (const key of ["region", "state", "company", "job", "month", "source", "sort", "group", "scale"]) bind(key, controls[key]);
+  for (const key of ["region", "state", "company", "job", "month", "year", "source", "sort", "group", "scale"]) bind(key, controls[key]);
   controls.state.addEventListener("change", () => { state.state = controls.state.value; });
   for (const key of ["minCost", "maxCost"]) {
     controls[key].addEventListener("input", () => {
@@ -239,7 +252,7 @@ async function init() {
   tbody.addEventListener("click", (ev) => { const tr = ev.target.closest("tr"); if (tr && !ev.target.closest("a")) select(tr.dataset.id); });
   q("reset").addEventListener("click", () => {
     Object.assign(state, emptyFilters(fullMax), { scale: "linear", sort: "cost", group: "none", selected: null });
-    for (const key of ["region", "company", "job", "month", "source"]) controls[key].value = "";
+    for (const key of ["region", "company", "job", "month", "year", "source"]) controls[key].value = "";
     refreshStates();
     controls.sort.value = "cost"; controls.group.value = "none"; controls.scale.value = "linear";
     controls.minCost.value = "0"; controls.maxCost.value = String(fullMax);
@@ -249,7 +262,7 @@ async function init() {
   q("download").addEventListener("click", () => {
     const filtered = sortEntries(filterEntries(entries, state, fullMax), state.sort);
     const blob = new Blob([toCsv(filtered)], { type: "text/csv;charset=utf-8" });
-    const a = el("a", { href: URL.createObjectURL(blob), download: "regional-hvac-reference-prices-2026.csv" });
+    const a = el("a", { href: URL.createObjectURL(blob), download: "regional-hvac-reference-prices.csv" });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });

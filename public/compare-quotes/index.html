@@ -78,13 +78,13 @@
     <section id="regional-quotes" class="regional" aria-labelledby="rq-title">
     <p class="kicker">Public reference data, 2026</p>
     <h2 id="rq-title">Regional HVAC reference prices: Midwest and East Coast</h2>
-    <p class="lede">Published 2026 prices, coupons, financing offers and cost guides for Peterman Brothers, One Hour Heating &amp; Air Conditioning and Williams Comfort Air, plus regional cost guides for the same areas. Every row links to its source.</p>
+    <p class="lede">Published 2026 prices, coupons, financing offers and cost guides for Peterman Brothers, One Hour Heating &amp; Air Conditioning and Williams Comfort Air, plus regional cost guides for the same areas and customer-reported amounts from the cited posts below. Every row links to its source.</p>
     <div class="callout"><p><strong>This is public reference data, not a quote.</strong> Prices vary by home, equipment, venting, ductwork, permits and date. Coupons are amounts off, not prices. A monthly payment is not an installed price. The three companies named here publish few fixed installation prices; where they do not, the cost-guide rows give the regional range instead. <a href="/data/regional-quotes-2026.json">Read the raw data file</a>.</p></div>
     <p data-rq-status class="fine">Loading the reference data…</p>
     <noscript><p class="fine">The chart needs JavaScript. The full data set is at <a href="/data/regional-quotes-2026.json">/data/regional-quotes-2026.json</a>.</p></noscript>
     <div data-rq-app hidden>
       <div class="rq-filters" role="group" aria-label="Filter the reference data">
-        <div class="field"><label for="rq-region">Region</label><select id="rq-region" data-rq="region"></select></div><div class="field"><label for="rq-state">State</label><select id="rq-state" data-rq="state"></select></div><div class="field"><label for="rq-company">Company</label><select id="rq-company" data-rq="company"></select></div><div class="field"><label for="rq-job">Job type</label><select id="rq-job" data-rq="job"></select></div><div class="field"><label for="rq-month">Month published or observed</label><select id="rq-month" data-rq="month"></select></div><div class="field"><label for="rq-source">Source type</label><select id="rq-source" data-rq="source"></select></div>
+        <div class="field"><label for="rq-region">Region</label><select id="rq-region" data-rq="region"></select></div><div class="field"><label for="rq-state">State</label><select id="rq-state" data-rq="state"></select></div><div class="field"><label for="rq-company">Company</label><select id="rq-company" data-rq="company"></select></div><div class="field"><label for="rq-job">Job type</label><select id="rq-job" data-rq="job"></select></div><div class="field"><label for="rq-month">Month published or observed</label><select id="rq-month" data-rq="month"></select></div><div class="field"><label for="rq-year">Year</label><select id="rq-year" data-rq="year"></select></div><div class="field"><label for="rq-source">Source type</label><select id="rq-source" data-rq="source"></select></div>
         <div class="field"><label for="rq-scale">Dollar scale</label><select id="rq-scale" data-rq="scale"><option value="linear">Linear</option><option value="log">Logarithmic</option></select></div>
         <div class="field"><label for="rq-sort">Sort rows by</label><select id="rq-sort" data-rq="sort"><option value="cost">Cost, low to high</option><option value="cost_desc">Cost, high to low</option><option value="company">Company</option><option value="region">Region and state</option><option value="job">Job type</option><option value="date">Date, newest first</option></select></div>
         <div class="field"><label for="rq-group">Group rows by</label><select id="rq-group" data-rq="group"><option value="none">No grouping</option><option value="company">Company</option><option value="region">Region</option><option value="job">Job type</option></select></div>
@@ -98,7 +98,7 @@
         <div class="actions"><button class="btn secondary" type="button" data-rq="reset">Reset filters</button><button class="btn secondary" type="button" data-rq="download">Download filtered CSV</button></div>
       </div>
       <p class="rq-summary" data-rq="summary" aria-live="polite"></p>
-      <div class="rq-legend" aria-hidden="true"><span><i class="sw sw-navy"></i> Company price or fee</span><span><i class="sw sw-red"></i> Coupon $ off</span><span><i class="sw sw-blue"></i> Regional cost guide</span><span><i class="sw sw-tick"></i> Guide average</span></div>
+      <div class="rq-legend" aria-hidden="true"><span><i class="sw sw-navy"></i> Company price or fee</span><span><i class="sw sw-red"></i> Coupon $ off</span><span><i class="sw sw-blue"></i> Regional cost guide</span><span><i class="sw sw-tick"></i> Guide average</span><span><i class="sw sw-customer"></i> Customer-reported (not verified)</span></div>
       <div class="rq-chart-wrap"><svg data-rq="chart" role="img" preserveAspectRatio="xMinYMin meet"></svg></div>
       <p class="fine" data-rq="chart-note"></p>
       <p class="sr-only" data-rq="live" aria-live="polite"></p>
@@ -107,8 +107,828 @@
         <thead><tr><th scope="col">Company</th><th scope="col">Where</th><th scope="col">Region</th><th scope="col">Job</th><th scope="col">Amount</th><th scope="col">Source type</th><th scope="col">Date</th><th scope="col">What is included and conditions</th><th scope="col">Source</th></tr></thead>
         <tbody data-rq="rows"></tbody>
       </table></div>
-      <p class="fine">Dates: company and franchise pages carry no date, so they show the day they were read (2026-12-04). Cost guides show the date the publisher gives. Peterman Brothers and Williams Comfort Air publish no fixed installation price, and no customer-reported quotes are included because they could not be verified.</p>
+      <p class="fine">Dates: company and franchise pages carry no date, so they show the day they were read (2026-12-04). Cost guides show the date the publisher gives. Peterman Brothers and Williams Comfort Air publish no fixed installation price. Customer-reported rows come from the cited posts below; they show the year the post was made, are not verified, and are drawn as white dots or bars with a red outline.</p>
     </div>
+  </section>
+    <section id="consumer-quotes" class="consumer" aria-labelledby="cq-title">
+    <p class="kicker">Customer-reported, cited</p>
+    <h2 id="cq-title">What customers say they were quoted: 50 cited posts</h2>
+    <p class="lede">Public posts from Reddit, BBB complaints and Angi reviews that mention Peterman Brothers, Williams Comfort Air or One Hour Heating &amp; Air Conditioning, most with a dollar figure. Each card quotes a short excerpt word for word and links to the original post.</p>
+    <div class="callout cq-disclaimer"><p><strong>These are individual customer posts, not verified by furnaceisntfree.com.</strong> They are quoted for public-interest commentary on how HVAC quotes are presented. The companies may dispute them, and several BBB complaints carry a company response or were marked resolved. A post is one person's account of one job, not a price list. Names, faces, addresses, phone numbers and emails are left out or blacked out. <a href="/data/consumer-quotes.json">Read the raw data file</a>.</p></div>
+    <p class="fine">24 Peterman Brothers · 11 Williams Comfort Air · 15 One Hour · 30 complaints · 7 quotes · 4 questions · 9 praise. Posts with a dollar figure also appear in the chart above as “Customer-reported”.</p>
+    <div class="cq-filters" role="group" aria-label="Filter customer posts" data-cq-filters hidden>
+      <div class="field"><label for="cq-company">Company</label><select id="cq-company" data-cq="company"><option value="">All companies</option><option value="One Hour Heating &amp; Air Conditioning">One Hour Heating &amp; Air Conditioning</option><option value="Peterman Brothers">Peterman Brothers</option><option value="Williams Comfort Air">Williams Comfort Air</option></select></div>
+      <div class="field"><label for="cq-type">Post type</label><select id="cq-type" data-cq="type"><option value="">All types</option><option value="quote">Quote / estimate</option><option value="complaint">Complaint</option><option value="question">Question</option><option value="praise">Praise</option></select></div>
+      <div class="field"><label for="cq-platform">Platform</label><select id="cq-platform" data-cq="platform"><option value="">All platforms</option><option value="Angi review">Angi review</option><option value="BBB complaint">BBB complaint</option><option value="Reddit">Reddit</option></select></div>
+      <div class="field"><label for="cq-region">Region</label><select id="cq-region" data-cq="region"><option value="">All regions</option><option value="Midwest">Midwest</option><option value="East Coast">East Coast</option></select></div>
+      <div class="field"><label for="cq-year">Year posted</label><select id="cq-year" data-cq="year"><option value="">All years</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option></select></div>
+      <div class="field"><label for="cq-sort">Sort</label><select id="cq-sort" data-cq="sort"><option value="date">Newest first</option><option value="amount">Largest amount first</option><option value="company">Company</option></select></div>
+      <label class="choice"><input type="checkbox" data-cq="withAmount"> Only posts with a dollar amount</label>
+      <p class="fine" data-cq="count" aria-live="polite"></p>
+    </div>
+    <div class="cq-grid" data-cq="grid">
+      <article class="cq-card cq-complaint" id="cq-050" data-company="One Hour Heating &amp; Air Conditioning" data-type="complaint" data-platform="Reddit" data-region="Midwest" data-year="2026" data-amount="13500" data-date="2026-09-21">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">$12,000 to $15,000 quoted; $5,000 paid elsewhere</p>
+      <blockquote class="cq-excerpt"><p>“Stay away from 1 hour heating and cooling. Quoted me $12-$15k range depending on which package i went with. Ended up replacing the outdoor unit and coil for $5k total.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>System packages vs outdoor unit and coil</dd></div>
+        <div><dt>Where</dt><dd>Greenwood area (46217), IN</dd></div>
+        <div><dt>Posted</dt><dd>2026-09-21</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/indianapolis</dd></div>
+        <div><dt>Posted by</dt><dd>u/Puzzled_Pollution555</dd></div>
+      </dl>
+      
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/indianapolis/comments/1wllqn5/best_hvac_shops_southside/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-050</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-024" data-company="Peterman Brothers" data-type="complaint" data-platform="Reddit" data-region="Midwest" data-year="2026" data-amount="" data-date="2026-09-20">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">No amount given</p>
+      <blockquote class="cq-excerpt"><p>“I do not recommend Peterman unless you’re in a pinch. I got 6 quotes and they were by far the most expensive for furnace replacements.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Furnace replacement, six quotes compared</dd></div>
+        <div><dt>Where</dt><dd>Greenwood area (46217), IN</dd></div>
+        <div><dt>Posted</dt><dd>2026-09-20</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/indianapolis</dd></div>
+        <div><dt>Posted by</dt><dd>u/Support-Sweaty</dd></div>
+      </dl>
+      
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/indianapolis/comments/1wllqn5/best_hvac_shops_southside/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-024</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-023" data-company="Peterman Brothers" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2026" data-amount="540" data-date="2026-09-15">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$540 paid to another company</p>
+      <blockquote class="cq-excerpt"><p>“They came out and did thorough testing and found that Peterman Brothers had incorrectly wired the unit causing the indoor units to malfunction. I paid them $540.00 to correct the problem.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Mini-split reinstall; another company fixed the wiring</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Greenwood, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2026-09-15</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Answered. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-023.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-023.png" width="692" height="900" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/greenwood/profile/heating-and-air-conditioning/peterman-brothers-heating-cooling-plumbing-electrical-0382-8033/complaints#0382_8033_25279890" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-023</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-035" data-company="Williams Comfort Air" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2026" data-amount="1589" data-date="2026-08-24">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Williams Comfort Air</strong></p>
+      <p class="cq-amount">$1,589 dehumidifier</p>
+      <blockquote class="cq-excerpt"><p>“In one instance, we paid $1,589 for a dehumidifier due to an incorrect diagnosis. Eventually, a lead technician was sent to our house and correctly diagnosed the problem: the unit REMOVED installed was incorrectly sized for our home and was …”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Dehumidifier after a new unit underperformed</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Indianapolis, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2026-08-24</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Answered. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-035.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-035.png" width="692" height="1500" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/indianapolis/profile/heating-and-air-conditioning/williams-comfort-air-0382-22556/complaints#0382_22556_25197312" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-035</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-022" data-company="Peterman Brothers" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2026" data-amount="1510" data-date="2026-08-20">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$1,510 estimate</p>
+      <blockquote class="cq-excerpt"><p>“His evaluation was estimated at $1510 and would replace lines connected from REMOVED to furnace. Reluctantly I agreed because I just wanted HVAC fixed and HE assured me this would take care of problem.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>HVAC water leak repair</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Greenwood, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2026-08-20</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Resolved. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-022.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-022.png" width="707" height="900" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/greenwood/profile/heating-and-air-conditioning/peterman-brothers-heating-cooling-plumbing-electrical-0382-8033/complaints#0382_8033_25185254" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-022</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-021" data-company="Peterman Brothers" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2026" data-amount="22333" data-date="2026-07-13">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$22,333 installed</p>
+      <blockquote class="cq-excerpt"><p>“On June 3rd 2026, Peterman Brothers installed a new air conditioning unit at my home for $22,333.00. The condensate drain line was not installed correctly and it flooded my kitchen, causing water damage to my flooring.Peterman inspected the damage on …”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>New air conditioning unit</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Greenwood, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2026-07-13</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Resolved. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-021.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-021.png" width="692" height="1265" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/greenwood/profile/heating-and-air-conditioning/peterman-brothers-heating-cooling-plumbing-electrical-0382-8033/complaints#0382_8033_25044743" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-021</span></p>
+    </article>
+      <article class="cq-card cq-praise" id="cq-049" data-company="One Hour Heating &amp; Air Conditioning" data-type="praise" data-platform="Reddit" data-region="Midwest" data-year="2026" data-amount="" data-date="2026-06-20">
+      <p class="cq-top"><span class="cq-badge">Praise</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">No One Hour amount (the $17k pitch was from a different company)</p>
+      <blockquote class="cq-excerpt"><p>“Called Mitchell’s One Hour out of Avon for a 2nd opinion. Haven’t looked back. Said it was just dirty and nothing was a “huge red flag”.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Second opinion after another company's $17k pitch</dd></div>
+        <div><dt>Where</dt><dd>Avon / Cleveland area, OH</dd></div>
+        <div><dt>Posted</dt><dd>about 2026-06-20 <span class="fine">(Estimated from the age shown on an archived snapshot (&quot;173 days ago&quot; on 2026-12-10))</span></dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/Cleveland</dd></div>
+        <div><dt>Posted by</dt><dd>u/wldemon78</dd></div>
+      </dl>
+      
+      
+      <a class="cq-shot" href="/img/consumer-quotes/cq-049.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-049.png" width="900" height="128" loading="lazy" alt="Screenshot of this Reddit post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.reddit.com/r/Cleveland/comments/1ua59dx/for_those_whove_had_their_ac_replaced_recently/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <a href="https://reddit.sentinel-team.org/posts/1ua59dx/snapshots/2026-06-19T22%3A10%3A53.921603Z" rel="noopener noreferrer" target="_blank">Archived copy</a> · <span class="fine">retrieved 2026-12-10 · cq-049</span></p>
+    </article>
+      <article class="cq-card cq-praise" id="cq-048" data-company="One Hour Heating &amp; Air Conditioning" data-type="praise" data-platform="Reddit" data-region="East Coast" data-year="2026" data-amount="12500" data-date="2026-05-23">
+      <p class="cq-top"><span class="cq-badge">Praise</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">$12,500 installed</p>
+      <blockquote class="cq-excerpt"><p>“My AC went out on Monday. One hour heating and cooling had a new Felix 3.5 ton system installed Tuesday. Cost was 12.5k”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>3.5-ton system installed next day</dd></div>
+        <div><dt>Where</dt><dd>Charlotte, NC</dd></div>
+        <div><dt>Posted</dt><dd>about 2026-05-23 <span class="fine">(Estimated from the age shown on an archived snapshot (&quot;201 days ago&quot; on 2026-12-10))</span></dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/Charlotte</dd></div>
+        <div><dt>Posted by</dt><dd>u/Ok_Revolution_9253</dd></div>
+      </dl>
+      
+      
+      <a class="cq-shot" href="/img/consumer-quotes/cq-048.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-048.png" width="900" height="60" loading="lazy" alt="Screenshot of this Reddit post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.reddit.com/r/Charlotte/comments/1tjz7si/any_reqs_on_hvac_companies/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <a href="https://reddit.sentinel-team.org/posts/1tjz7si/snapshots/2026-05-29T20%3A19%3A03.169265Z" rel="noopener noreferrer" target="_blank">Archived copy</a> · <span class="fine">retrieved 2026-12-10 · cq-048</span></p>
+    </article>
+      <article class="cq-card cq-praise" id="cq-047" data-company="One Hour Heating &amp; Air Conditioning" data-type="praise" data-platform="Reddit" data-region="East Coast" data-year="2026" data-amount="3000" data-date="2026-04-22">
+      <p class="cq-top"><span class="cq-badge">Praise</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">$3,000 (&quot;several years ago&quot;)</p>
+      <blockquote class="cq-excerpt"><p>“I quickly changed my mind about a multizone Mitsubishi after the quote. We did a single Bryant from One Hour and it was 3k several years ago.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Single-zone Bryant mini split</dd></div>
+        <div><dt>Where</dt><dd>Pittsburgh, PA</dd></div>
+        <div><dt>Posted</dt><dd>about 2026-04-22 <span class="fine">(Estimated from the age shown on an archived snapshot (&quot;232 days ago&quot; on 2026-12-10))</span></dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/pittsburgh</dd></div>
+        <div><dt>Posted by</dt><dd>u/gpbst3</dd></div>
+      </dl>
+      
+      
+      <a class="cq-shot" href="/img/consumer-quotes/cq-047.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-047.png" width="900" height="71" loading="lazy" alt="Screenshot of this Reddit post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.reddit.com/r/pittsburgh/comments/1ss2vft/could_use_hvac_mini_split_advice_or/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <a href="https://reddit.sentinel-team.org/posts/1ss2vft/snapshots/2026-04-25T05%3A51%3A54.305403Z" rel="noopener noreferrer" target="_blank">Archived copy</a> · <span class="fine">retrieved 2026-12-10 · cq-047</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-034" data-company="Williams Comfort Air" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2026" data-amount="15000" data-date="2026-03-19">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Williams Comfort Air</strong></p>
+      <p class="cq-amount">$15,000 balance; $2,000 rebate</p>
+      <blockquote class="cq-excerpt"><p>“I had my system installed on May 15, 2025. I paid the $15K balance off before the system was 1 month old. I have called numerous times.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>System install, May 2025; rebate paperwork</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Indianapolis, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2026-03-19</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Answered. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-034.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-034.png" width="692" height="629" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/indianapolis/profile/heating-and-air-conditioning/williams-comfort-air-0382-22556/complaints#0382_22556_24662333" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-034</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-020" data-company="Peterman Brothers" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2026" data-amount="400" data-date="2026-03-07">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$400 part</p>
+      <blockquote class="cq-excerpt"><p>“… but was informed of a bad part in the furnace that They inform me I will have to pay $400.00 even though the unit carries a 10 year &quot;warranty&quot; - and to add insult to injury , the air purifier …”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Furnace part, unit under 10-year warranty</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Greenwood, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2026-03-07</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Answered. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-020.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-020.png" width="692" height="879" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/greenwood/profile/heating-and-air-conditioning/peterman-brothers-heating-cooling-plumbing-electrical-0382-8033/complaints?page=2#0382_8033_24610380" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-020</span></p>
+    </article>
+      <article class="cq-card cq-question" id="cq-019" data-company="Peterman Brothers" data-type="question" data-platform="Reddit" data-region="Midwest" data-year="2026" data-amount="21000" data-date="2026-02-19">
+      <p class="cq-top"><span class="cq-badge">Question</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$12,000 basic, $23,000 midrange, $30,000 best</p>
+      <blockquote class="cq-excerpt"><p>“The cost estimate that was given is around $30,000 for the best, around $23,000 for midrange, and around $12,000 for the basic. Are these prices good?”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Furnace and AC, 1,200 sq ft slab house, three tiers</dd></div>
+        <div><dt>Where</dt><dd>Bloomington, IN</dd></div>
+        <div><dt>Posted</dt><dd>about 2026-02-19 <span class="fine">(Estimated from the Reddit post ID and the age Reddit shows (exact day not visible to us))</span></dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/bloomington</dd></div>
+        <div><dt>Posted by</dt><dd>Original poster (Reddit)</dd></div>
+      </dl>
+      <p class="fine">The post lists the equipment for each tier: Goodman single-stage at $12k, Amana two-stage/variable-speed at $23k and $30k.</p>
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/bloomington/comments/1ra6zz7/hvac_replacement_cost/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-019</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-033" data-company="Williams Comfort Air" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2026" data-amount="2459" data-date="2026-01-21">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Williams Comfort Air</strong></p>
+      <p class="cq-amount">$2,459 repair; $1,000 refunded</p>
+      <blockquote class="cq-excerpt"><p>“… diagnosed a failed motherboard and heat pack, costing $2,459. After 12 hours of work, he left at 2 AM. Within 10 minutes, the furnace failed again with the exact same Error 210.The next morning, a second company identified the issue …”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Furnace board and heat pack (Error 210)</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Indianapolis, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2026-01-21</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Resolved. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-033.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-033.png" width="692" height="1014" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/indianapolis/profile/heating-and-air-conditioning/williams-comfort-air-0382-22556/complaints#0382_22556_24427917" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-033</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-046" data-company="One Hour Heating &amp; Air Conditioning" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2026" data-amount="196" data-date="2026-01-02">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">$196 service charge</p>
+      <blockquote class="cq-excerpt"><p>“The technician came and looked at it saying it was the humidifier filter charging me $196.00. I disagreed but payed anyway. Not satisfied with the result's I contacted the manufacture of the humidifier (AprilAire) seeking a remedy.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Humidifier service call</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Indianapolis, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2026-01-02</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Answered. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-046.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-046.png" width="707" height="744" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/indianapolis/profile/heating-and-air-conditioning/one-hour-heating-air-conditioning-0382-8001066/complaints#0382_8001066_24346160" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-046</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-018" data-company="Peterman Brothers" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2025" data-amount="3287.5" data-date="2025-11-28">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$2,575 paid, then about $4,000 more quoted</p>
+      <blockquote class="cq-excerpt"><p>“The problem was never fixed, and I was charged and paid $2575.00. Then when they came back out, they said the problem wasn't fixed and tried to charge another approximate $4000.00 for a different area of duct work and venting …”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Duct and venting work</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Greenwood, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2025-11-28</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Answered. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-018.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-018.png" width="707" height="744" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/greenwood/profile/heating-and-air-conditioning/peterman-brothers-heating-cooling-plumbing-electrical-0382-8033/complaints?page=3#0382_8033_24202658" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-018</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-017" data-company="Peterman Brothers" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2025" data-amount="8000" data-date="2025-11-10">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$8,000 new furnace quoted after an $85 diagnostic</p>
+      <blockquote class="cq-excerpt"><p>“I let the man do his work and after 15 minutes he came out and said my heat exchanger was bad and I would need a new furnace that cost $8000.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Furnace diagnostic, then replacement quote</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Greenwood, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2025-11-10</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Answered. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-017.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-017.png" width="692" height="1500" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/greenwood/profile/heating-and-air-conditioning/peterman-brothers-heating-cooling-plumbing-electrical-0382-8033/complaints?page=3#0382_8033_24131389" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-017</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-016" data-company="Peterman Brothers" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2025" data-amount="17000" data-date="2025-06-25">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$17,000 (figure the customer questions)</p>
+      <blockquote class="cq-excerpt"><p>“He stated well you know you don't get anything free, but it is dicounted. I asked so your Furnace or A/C is $17,000.00??? Also, I was suppose to get a 15yr warrenty on REMOVED shows 10yr.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Furnace and A/C (&quot;buy one, get one free&quot; ad)</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Greenwood, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2025-06-25</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Answered. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-016.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-016.png" width="707" height="879" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/greenwood/profile/heating-and-air-conditioning/peterman-brothers-heating-cooling-plumbing-electrical-0382-8033/complaints?page=4#0382_8033_23518108" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-016</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-015" data-company="Peterman Brothers" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2025" data-amount="3000" data-date="2025-06-01">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$3,000 repair quote on an $11,000 system</p>
+      <blockquote class="cq-excerpt"><p>“The quoted us $3,000 to fix what wasn't installed correctly. I spoke with the manager and he got aggressive when I stated the unit was not installed correctly.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>A/C line repair on a 2020 install</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Greenwood, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2025-06-01</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Answered. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-015.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-015.png" width="707" height="900" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/greenwood/profile/heating-and-air-conditioning/peterman-brothers-heating-cooling-plumbing-electrical-0382-8033/complaints?page=5#0382_8033_23403377" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-015</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-014" data-company="Peterman Brothers" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2025" data-amount="140" data-date="2025-05-27">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">&quot;thousands&quot; for a coil; waiting on a $140 valve</p>
+      <blockquote class="cq-excerpt"><p>“… they have not been able give even an estimate on when they'll be able to buy this $140 valve and fix REMOVED HVAC has been down for three months. I have no emergency heat.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Evaporator coil vs expansion valve</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Greenwood, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2025-05-27</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Resolved. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-014.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-014.png" width="692" height="1245" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/greenwood/profile/heating-and-air-conditioning/peterman-brothers-heating-cooling-plumbing-electrical-0382-8033/complaints?page=5#0382_8033_23381803" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-014</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-013" data-company="Peterman Brothers" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2025" data-amount="3000" data-date="2025-04-10">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$3,000 repair offer</p>
+      <blockquote class="cq-excerpt"><p>“They offered free tuning service came and the system stopped working. Now they are offering to fix it for $3000”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Repair after a free tune-up</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Greenwood, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2025-04-10</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Answered. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-013.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-013.png" width="707" height="783" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/greenwood/profile/heating-and-air-conditioning/peterman-brothers-heating-cooling-plumbing-electrical-0382-8033/complaints?page=5#0382_8033_23185935" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-013</span></p>
+    </article>
+      <article class="cq-card cq-question" id="cq-012" data-company="Peterman Brothers" data-type="question" data-platform="Reddit" data-region="Midwest" data-year="2025" data-amount="40" data-date="2025-04-08">
+      <p class="cq-top"><span class="cq-badge">Question</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$40 maintenance call and filter</p>
+      <blockquote class="cq-excerpt"><p>“the tech is telling me I owe $40 for the maintenance call and filter even through the diagnosis was that the install put the wrong size filter”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Service call 3 months after heat pump and furnace install</dd></div>
+        <div><dt>Where</dt><dd>Not stated</dd></div>
+        <div><dt>Posted</dt><dd>about 2025-04-08 <span class="fine">(Estimated from the Reddit post ID and the age Reddit shows (exact day not visible to us))</span></dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/hvacadvice</dd></div>
+        <div><dt>Posted by</dt><dd>Original poster (Reddit)</dd></div>
+      </dl>
+      <p class="fine">State not given in the post; Peterman operates in Indiana, Ohio and Kentucky.</p>
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/hvacadvice/comments/1jvybyb/peterman_brothers_charge_after_only_installed_3/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-012</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-011" data-company="Peterman Brothers" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2025" data-amount="11000" data-date="2025-04-06">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$11,000 financed</p>
+      <blockquote class="cq-excerpt"><p>“We worked to file for a loan with their loan company, REMOVED , for $11,000 for the system. We received a guarantee of 15 years parts and labor from Peterman.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>New HVAC system, January 2023</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Greenwood, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2025-04-06</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Resolved. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-011.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-011.png" width="692" height="1500" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/greenwood/profile/heating-and-air-conditioning/peterman-brothers-heating-cooling-plumbing-electrical-0382-8033/complaints?page=5#0382_8033_23166762" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-011</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-045" data-company="One Hour Heating &amp; Air Conditioning" data-type="complaint" data-platform="Reddit" data-region="Midwest" data-year="2025" data-amount="" data-date="2025-03-24">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">No One Hour amount quoted in the excerpt</p>
+      <blockquote class="cq-excerpt"><p>“One Hour: The rep felt very salesy and pushed a 110k BTU furnace, but the other three companies said that would be way too big for our house.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Furnace and A/C, 2,500 sq ft colonial</dd></div>
+        <div><dt>Where</dt><dd>Northeast Ohio</dd></div>
+        <div><dt>Posted</dt><dd>2025-03-24</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/hvacadvice</dd></div>
+        <div><dt>Posted by</dt><dd>Original poster (Reddit)</dd></div>
+      </dl>
+      
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/hvacadvice/comments/1jist2w/need_help_picking_the_right_quote_for_a_new_hvac/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-045</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-010" data-company="Peterman Brothers" data-type="complaint" data-platform="Reddit" data-region="Midwest" data-year="2025" data-amount="19000" data-date="2025-02-28">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$19,000 paid</p>
+      <blockquote class="cq-excerpt"><p>“Peterman charged me $19,000 for new HVAC system.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>New HVAC system</dd></div>
+        <div><dt>Where</dt><dd>Bloomington, IN</dd></div>
+        <div><dt>Posted</dt><dd>2025-02-28</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/bloomington</dd></div>
+        <div><dt>Posted by</dt><dd>u/Professional_Date718</dd></div>
+      </dl>
+      <p class="fine">The rest of the comment makes an allegation about an installer that we have not verified and do not repeat here.</p>
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/bloomington/comments/141m5yr/so_many_peterman_brother_plumbing_vans/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-010</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-044" data-company="One Hour Heating &amp; Air Conditioning" data-type="complaint" data-platform="BBB complaint" data-region="East Coast" data-year="2025" data-amount="" data-date="2025-01-24">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">No amount given</p>
+      <blockquote class="cq-excerpt"><p>“… they have been here 18 times in the past 11 months repairs are not completed.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Daikin heating and AC system installed February 2024</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Butler, PA)</dd></div>
+        <div><dt>Posted</dt><dd>2025-01-24</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Answered. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-044.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-044.png" width="707" height="668" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/pa/butler/profile/heating-and-air-conditioning/one-hour-heating-and-air-conditioning-0141-71116295/complaints#0141_71116295_22855417" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-044</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-009" data-company="Peterman Brothers" data-type="complaint" data-platform="Reddit" data-region="Midwest" data-year="2025" data-amount="2500" data-date="2025-01-04">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">&quot;tens of thousands&quot; for what the poster calls a $2,500 job</p>
+      <blockquote class="cq-excerpt"><p>“Their estimations on smaller jobs are in the tens of thousands (for a $2500 job), it has taken them an average of 3 separate service calls to arrive at what we hope is the actual problem”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Smaller repair jobs</dd></div>
+        <div><dt>Where</dt><dd>Columbus, OH</dd></div>
+        <div><dt>Posted</dt><dd>about 2025-01-04 <span class="fine">(Estimated from the Reddit post ID and the age Reddit shows (exact day not visible to us))</span></dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/Columbus</dd></div>
+        <div><dt>Posted by</dt><dd>Original poster (Reddit)</dd></div>
+      </dl>
+      
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/Columbus/comments/1hubbw7/psapeterman_bros_heating_and_cooling_are_beyond/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-009</span></p>
+    </article>
+      <article class="cq-card cq-quote" id="cq-008" data-company="Peterman Brothers" data-type="quote" data-platform="Reddit" data-region="Midwest" data-year="2024" data-amount="31000" data-date="2024-12-24">
+      <p class="cq-top"><span class="cq-badge">Quote / estimate</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$31,000 top-tier option</p>
+      <blockquote class="cq-excerpt"><p>“Peterman (way more expensive, started out with a top of the line quote of 31k which is insanity, the tech seemed nice enough though)”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>New furnace and AC plus minor duct work</dd></div>
+        <div><dt>Where</dt><dd>Indianapolis, IN</dd></div>
+        <div><dt>Posted</dt><dd>2024-12-24</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/indianapolis</dd></div>
+        <div><dt>Posted by</dt><dd>u/Which_Expression_139</dd></div>
+      </dl>
+      
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/indianapolis/comments/1hl1n6r/hvac_company_recommendation/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-008</span></p>
+    </article>
+      <article class="cq-card cq-praise" id="cq-032" data-company="Williams Comfort Air" data-type="praise" data-platform="Reddit" data-region="Midwest" data-year="2024" data-amount="8000" data-date="2024-12-24">
+      <p class="cq-top"><span class="cq-badge">Praise</span> <strong>Williams Comfort Air</strong></p>
+      <p class="cq-amount">$8,000 furnace and AC</p>
+      <blockquote class="cq-excerpt"><p>“I liked Williams comfort air. 8k for furnace and ac and a 15 yr warranty that can be transferred of you sell your house.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Furnace and AC</dd></div>
+        <div><dt>Where</dt><dd>Indianapolis, IN</dd></div>
+        <div><dt>Posted</dt><dd>2024-12-24</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/indianapolis</dd></div>
+        <div><dt>Posted by</dt><dd>u/playahate</dd></div>
+      </dl>
+      
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/indianapolis/comments/1hl1n6r/hvac_company_recommendation/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-032</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-043" data-company="One Hour Heating &amp; Air Conditioning" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2024" data-amount="99" data-date="2024-09-09">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">$99 visit fee added to a &quot;free&quot; replacement quote</p>
+      <blockquote class="cq-excerpt"><p>“I was told by the call center that I would receive a free replacement quote for my HVAC. However, after providing the quote, they asked for a $99 fee for the visit.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>HVAC replacement quote visit</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Cincinnati, OH)</dd></div>
+        <div><dt>Posted</dt><dd>2024-09-09</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Resolved. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-043.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-043.png" width="707" height="861" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/oh/cincinnati/profile/heating-and-air-conditioning/one-hour-heating-air-conditioning-0292-547/complaints#0292_547_22263080" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-043</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-042" data-company="One Hour Heating &amp; Air Conditioning" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2024" data-amount="7000" data-date="2024-07-16">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">$7,000 new-unit quote</p>
+      <blockquote class="cq-excerpt"><p>“They came out and changed out the capacitor in my AC. It did not fix the issue, told me immediately I needed a new unit due to motor failure and potenital leaking. Quoted me at $7,000.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>AC failure: new unit quote vs capacitor fix</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Cincinnati, OH)</dd></div>
+        <div><dt>Posted</dt><dd>2024-07-16</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Resolved. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-042.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-042.png" width="707" height="900" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/oh/cincinnati/profile/heating-and-air-conditioning/one-hour-heating-air-conditioning-0292-547/complaints#0292_547_21998335" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-042</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-031" data-company="Williams Comfort Air" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2024" data-amount="203" data-date="2024-06-27">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Williams Comfort Air</strong></p>
+      <p class="cq-amount">$203 for a 4-pack of filters</p>
+      <blockquote class="cq-excerpt"><p>“Later, I asked for and received a copy of the invoice by e-mail and discovered they charged me $203 for the filters.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Humidifier filters during a tune-up</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Indianapolis, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2024-06-27</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Resolved. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-031.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-031.png" width="692" height="1500" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/indianapolis/profile/heating-and-air-conditioning/williams-comfort-air-0382-22556/complaints#0382_22556_21909631" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-031</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-030" data-company="Williams Comfort Air" data-type="complaint" data-platform="BBB complaint" data-region="Midwest" data-year="2023" data-amount="10000" data-date="2023-12-31">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Williams Comfort Air</strong></p>
+      <p class="cq-amount">$10,000 financed</p>
+      <blockquote class="cq-excerpt"><p>“So, I bit the bullet and financed $10,000 to have Williams replace both furnace and air conditioning unit at once. The install happened in June.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Furnace and AC replacement</dd></div>
+        <div><dt>Where</dt><dd>Not stated (BBB profile: Indianapolis, IN)</dd></div>
+        <div><dt>Posted</dt><dd>2023-12-31</dd></div>
+        <div><dt>Platform</dt><dd>BBB complaint</dd></div>
+        <div><dt>Posted by</dt><dd>BBB complainant (BBB withholds the name)</dd></div>
+      </dl>
+      
+      <p class="fine">BBB status: Answered. The company posted a response on BBB.</p>
+      <a class="cq-shot" href="/img/consumer-quotes/cq-030.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-030.png" width="707" height="900" loading="lazy" alt="Screenshot of this BBB complaint post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.bbb.org/us/in/indianapolis/profile/heating-and-air-conditioning/williams-comfort-air-0382-22556/complaints?page=2#0382_22556_21077583" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-030</span></p>
+    </article>
+      <article class="cq-card cq-quote" id="cq-007" data-company="Peterman Brothers" data-type="quote" data-platform="Reddit" data-region="Midwest" data-year="2023" data-amount="11000" data-date="2023-07-11">
+      <p class="cq-top"><span class="cq-badge">Quote / estimate</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$11,000 cheapest of three options</p>
+      <blockquote class="cq-excerpt"><p>“I just had a quote from peterman brother yesterday. My house is 1300 square feet and they had 3 options the cheapest being 11k. Feel like they are definitely trying to make a big profit.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Furnace and AC, 1,300 sq ft</dd></div>
+        <div><dt>Where</dt><dd>Fort Wayne, IN</dd></div>
+        <div><dt>Posted</dt><dd>2023-07-11</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/fortwayne</dd></div>
+        <div><dt>Posted by</dt><dd>u/Kegter</dd></div>
+      </dl>
+      
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/fortwayne/comments/14wa04c/so_who_do_you_all_like_for_hvac/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-007</span></p>
+    </article>
+      <article class="cq-card cq-quote" id="cq-006" data-company="Peterman Brothers" data-type="quote" data-platform="Reddit" data-region="Midwest" data-year="2023" data-amount="23000" data-date="2023-06-06">
+      <p class="cq-top"><span class="cq-badge">Quote / estimate</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$23,000 Peterman vs $10,500 and $11,000 elsewhere</p>
+      <blockquote class="cq-excerpt"><p>“I'm currently replacing my AC and Gas Furnace. I contacted 3 different professionals for the same set up. Quotes were: - $10.5k - $11k - $23k (Peterman)”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>AC and gas furnace, three quotes compared</dd></div>
+        <div><dt>Where</dt><dd>Bloomington, IN</dd></div>
+        <div><dt>Posted</dt><dd>2023-06-06</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/bloomington</dd></div>
+        <div><dt>Posted by</dt><dd>u/ccharding</dd></div>
+      </dl>
+      
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/bloomington/comments/141m5yr/so_many_peterman_brother_plumbing_vans/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-006</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-029" data-company="Williams Comfort Air" data-type="complaint" data-platform="Reddit" data-region="Midwest" data-year="2023" data-amount="" data-date="2023-05-23">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Williams Comfort Air</strong></p>
+      <p class="cq-amount">No amount given</p>
+      <blockquote class="cq-excerpt"><p>“The Williams rep at least took the time to look everything over, but still bid a much larger system than was needed.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>AC replacement bid</dd></div>
+        <div><dt>Where</dt><dd>Indianapolis, IN</dd></div>
+        <div><dt>Posted</dt><dd>2023-05-23</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/indianapolis</dd></div>
+        <div><dt>Posted by</dt><dd>u/PingPongProfessor</dd></div>
+      </dl>
+      <p class="fine">Same comment says the two highest quotes they got were from Airtron and Williams Comfort Air.</p>
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/indianapolis/comments/13q13xt/ac_recommendations/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-029</span></p>
+    </article>
+      <article class="cq-card cq-quote" id="cq-003" data-company="Peterman Brothers" data-type="quote" data-platform="Reddit" data-region="Midwest" data-year="2023" data-amount="14000" data-date="2023-04-21">
+      <p class="cq-top"><span class="cq-badge">Quote / estimate</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$13,000 to $15,000 repair quote</p>
+      <blockquote class="cq-excerpt"><p>“We had Peterman come out to look at our AC and they quoted us $13,000-$15,000 for repair (not replacement).”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>AC repair (not replacement)</dd></div>
+        <div><dt>Where</dt><dd>Indianapolis, IN</dd></div>
+        <div><dt>Posted</dt><dd>2023-04-21</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/indianapolis</dd></div>
+        <div><dt>Posted by</dt><dd>u/aeDCFC</dd></div>
+      </dl>
+      
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/indianapolis/comments/12ud6jn/hvac_repair/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-003</span></p>
+    </article>
+      <article class="cq-card cq-praise" id="cq-004" data-company="Peterman Brothers" data-type="praise" data-platform="Reddit" data-region="Midwest" data-year="2023" data-amount="10000" data-date="2023-04-21">
+      <p class="cq-top"><span class="cq-badge">Praise</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">a little over $10,000 paid</p>
+      <blockquote class="cq-excerpt"><p>“Shoot we got a brand new HVAC from peterman for a little over $10,000. Guess it depends on if they run specials or not.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>New HVAC system</dd></div>
+        <div><dt>Where</dt><dd>Indianapolis, IN</dd></div>
+        <div><dt>Posted</dt><dd>2023-04-21</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/indianapolis</dd></div>
+        <div><dt>Posted by</dt><dd>u/arnoldclone13</dd></div>
+      </dl>
+      
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/indianapolis/comments/12ud6jn/hvac_repair/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-004</span></p>
+    </article>
+      <article class="cq-card cq-quote" id="cq-005" data-company="Peterman Brothers" data-type="quote" data-platform="Reddit" data-region="Midwest" data-year="2023" data-amount="14800" data-date="2023-04-21">
+      <p class="cq-top"><span class="cq-badge">Quote / estimate</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$17,000 first quote, then about $13,000, then $12,600</p>
+      <blockquote class="cq-excerpt"><p>“I had peterman bros quote $17k and we said we’d consider it. Few days later I got a call from a scheduler asking where my head was at. I told him I thought the price was too high and he lowered it to roughly $13k.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>System quote, negotiated down</dd></div>
+        <div><dt>Where</dt><dd>Indianapolis, IN</dd></div>
+        <div><dt>Posted</dt><dd>2023-04-21</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/indianapolis</dd></div>
+        <div><dt>Posted by</dt><dd>u/Neat-Trick-2378</dd></div>
+      </dl>
+      <p class="fine">The same comment goes on: &quot;I asked if $10k was doable and he said $12,600.&quot;</p>
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/indianapolis/comments/12ud6jn/hvac_repair/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-005</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-041" data-company="One Hour Heating &amp; Air Conditioning" data-type="complaint" data-platform="Reddit" data-region="Midwest" data-year="2023" data-amount="7500" data-date="2023-02-18">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">$3,000 blower; $12,000 whole system</p>
+      <blockquote class="cq-excerpt"><p>“he quoted $3k to replace my blower. Asked for the price to do the whole system since mine was old and $12k was the quote.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Blower replacement / whole system</dd></div>
+        <div><dt>Where</dt><dd>Cincinnati north suburbs, OH</dd></div>
+        <div><dt>Posted</dt><dd>2023-02-18</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/cincinnati</dd></div>
+        <div><dt>Posted by</dt><dd>u/bassjam1</dd></div>
+      </dl>
+      <p class="fine">Same comment: their regular contractor quoted $1,500 for the blower and $7,500 for a new Amana heat pump.</p>
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/cincinnati/comments/115tkvo/hvac_recommedations/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-041</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-028" data-company="Williams Comfort Air" data-type="complaint" data-platform="Angi review" data-region="Midwest" data-year="2023" data-amount="1100" data-date="2023-02">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Williams Comfort Air</strong></p>
+      <p class="cq-amount">about $1,100 quoted; $98 service call paid</p>
+      <blockquote class="cq-excerpt"><p>“Eventually he told us that he could fix it, but it would be around $1100 and the part would take about a week to come in. Available information online said the part replacement should be in the range of $400-600.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Furnace inducer motor</dd></div>
+        <div><dt>Where</dt><dd>Indianapolis, IN (Angi listing)</dd></div>
+        <div><dt>Posted</dt><dd>February 2023 <span class="fine">(Month and year shown on the Angi review)</span></dd></div>
+        <div><dt>Platform</dt><dd>Angi review</dd></div>
+        <div><dt>Posted by</dt><dd>Angi reviewer (name withheld here)</dd></div>
+      </dl>
+      <p class="fine">Cost the reviewer entered on Angi: $98.</p>
+      
+      <a class="cq-shot" href="/img/consumer-quotes/cq-028.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-028.png" width="602" height="438" loading="lazy" alt="Screenshot of this Angi review post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.angi.com/companylist/us/in/indianapolis/williams-comfort-air-reviews-58846.htm" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-028</span></p>
+    </article>
+      <article class="cq-card cq-quote" id="cq-002" data-company="Peterman Brothers" data-type="quote" data-platform="Reddit" data-region="Midwest" data-year="2023" data-amount="" data-date="2023-01-21">
+      <p class="cq-top"><span class="cq-badge">Quote / estimate</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">No exact amount (&quot;thousands lower&quot;)</p>
+      <blockquote class="cq-excerpt"><p>“I used Peterman, but didn’t accept their quote at first. Within a week or two they called back asking how they could win my business and suddenly the quote was thousands lower.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>System quote, lowered after waiting</dd></div>
+        <div><dt>Where</dt><dd>Bloomington, IN</dd></div>
+        <div><dt>Posted</dt><dd>2023-01-21</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/bloomington</dd></div>
+        <div><dt>Posted by</dt><dd>u/sawjinc</dd></div>
+      </dl>
+      
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/bloomington/comments/10hb28t/is_peterman_ripping_me_off_for_a_13000_hvac/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-002</span></p>
+    </article>
+      <article class="cq-card cq-question" id="cq-001" data-company="Peterman Brothers" data-type="question" data-platform="Reddit" data-region="Midwest" data-year="2023" data-amount="13000" data-date="2023-01-20">
+      <p class="cq-top"><span class="cq-badge">Question</span> <strong>Peterman Brothers</strong></p>
+      <p class="cq-amount">$13,000 quote</p>
+      <blockquote class="cq-excerpt"><p>“They quoted us $13,000 for the replacement of our outdoor and indoor unit after everything was said and done. For context, we have a 1400 sq ft home”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Outdoor and indoor unit replacement, 1,400 sq ft</dd></div>
+        <div><dt>Where</dt><dd>Bloomington, IN</dd></div>
+        <div><dt>Posted</dt><dd>2023-01-20</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/bloomington</dd></div>
+        <div><dt>Posted by</dt><dd>u/Fkalphabetarmy</dd></div>
+      </dl>
+      <p class="fine">Post title: &quot;Is Peterman ripping me off for a $13,000 HVAC installation?&quot; The poster's later edit says another company quoted $5,600.</p>
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/bloomington/comments/10hb28t/is_peterman_ripping_me_off_for_a_13000_hvac/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-001</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-027" data-company="Williams Comfort Air" data-type="complaint" data-platform="Angi review" data-region="Midwest" data-year="2022" data-amount="11000" data-date="2022-10">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Williams Comfort Air</strong></p>
+      <p class="cq-amount">$11,000 (cost entered on the review)</p>
+      <blockquote class="cq-excerpt"><p>“He gave us NO options for furnace and HVAC even though we were approved for way more than we needed, so we have the smallest systems allowable for our house.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Furnace and AC system</dd></div>
+        <div><dt>Where</dt><dd>Indianapolis, IN (Angi listing)</dd></div>
+        <div><dt>Posted</dt><dd>October 2022 <span class="fine">(Month and year shown on the Angi review)</span></dd></div>
+        <div><dt>Platform</dt><dd>Angi review</dd></div>
+        <div><dt>Posted by</dt><dd>Angi reviewer (name withheld here)</dd></div>
+      </dl>
+      <p class="fine">Cost the reviewer entered on Angi: $11,000.</p>
+      
+      <a class="cq-shot" href="/img/consumer-quotes/cq-027.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-027.png" width="602" height="478" loading="lazy" alt="Screenshot of this Angi review post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.angi.com/companylist/us/in/indianapolis/williams-comfort-air-reviews-58846.htm" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-027</span></p>
+    </article>
+      <article class="cq-card cq-praise" id="cq-025" data-company="Williams Comfort Air" data-type="praise" data-platform="Reddit" data-region="Midwest" data-year="2022" data-amount="7500" data-date="2022-04-18">
+      <p class="cq-top"><span class="cq-badge">Praise</span> <strong>Williams Comfort Air</strong></p>
+      <p class="cq-amount">$7,000 to $8,000 (upgraded model)</p>
+      <blockquote class="cq-excerpt"><p>“I think the low end price would have been about 6k or 7k. We got an upgraded model with a longer warranty for 7k or 8k.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>3-ton heat pump replacement</dd></div>
+        <div><dt>Where</dt><dd>Indianapolis, IN</dd></div>
+        <div><dt>Posted</dt><dd>2022-04-18</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/indianapolis</dd></div>
+        <div><dt>Posted by</dt><dd>u/tyboxer87</dd></div>
+      </dl>
+      <p class="fine">Same comment: &quot;I do think they were more expensive but not a huge markup.&quot;</p>
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/indianapolis/comments/u6bp5f/heat_pump_friendly_hvac_companies/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-025</span></p>
+    </article>
+      <article class="cq-card cq-complaint" id="cq-026" data-company="Williams Comfort Air" data-type="complaint" data-platform="Reddit" data-region="Midwest" data-year="2022" data-amount="8750" data-date="2022-04-18">
+      <p class="cq-top"><span class="cq-badge">Complaint</span> <strong>Williams Comfort Air</strong></p>
+      <p class="cq-amount">about $8,000 plus about $1,500 for the heat pump version</p>
+      <blockquote class="cq-excerpt"><p>“Williams Comfort Air charged me something like $1500 (on top of ~$8k) more for a heat pump over AC model that were otherwise identical.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Packaged heat pump vs AC upcharge</dd></div>
+        <div><dt>Where</dt><dd>Indianapolis, IN</dd></div>
+        <div><dt>Posted</dt><dd>2022-04-18</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/indianapolis</dd></div>
+        <div><dt>Posted by</dt><dd>u/Freonr2</dd></div>
+      </dl>
+      <p class="fine">The commenter says this was &quot;years ago&quot;.</p>
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/indianapolis/comments/u6bp5f/heat_pump_friendly_hvac_companies/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-026</span></p>
+    </article>
+      <article class="cq-card cq-quote" id="cq-040" data-company="One Hour Heating &amp; Air Conditioning" data-type="quote" data-platform="Reddit" data-region="Midwest" data-year="2021" data-amount="7100" data-date="2021-07-01">
+      <p class="cq-top"><span class="cq-badge">Quote / estimate</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">$7,100 quote</p>
+      <blockquote class="cq-excerpt"><p>“We just got a quote from One Hour heating and cooling for my Mom's 1600 sq/ft house that was for Amana A/C and Heater for $7100.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Amana A/C and heater, 1,600 sq ft</dd></div>
+        <div><dt>Where</dt><dd>Kansas City area</dd></div>
+        <div><dt>Posted</dt><dd>2021-07-01</dd></div>
+        <div><dt>Platform</dt><dd>Reddit · r/kansascity</dd></div>
+        <div><dt>Posted by</dt><dd>u/nobody_smart</dd></div>
+      </dl>
+      
+      
+      <p class="fine cq-noshot">No screenshot: Reddit showed a bot check to our headless browser and the Wayback Machine could not be reached from our server, so only the citation is given.</p>
+      <p class="cq-source"><a href="https://www.reddit.com/r/kansascity/comments/obnfcj/is_there_a_company_that_installs_new_ac_units/" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-040</span></p>
+    </article>
+      <article class="cq-card cq-praise" id="cq-039" data-company="One Hour Heating &amp; Air Conditioning" data-type="praise" data-platform="Angi review" data-region="Midwest" data-year="2020" data-amount="5200" data-date="2020-04">
+      <p class="cq-top"><span class="cq-badge">Praise</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">$5,200</p>
+      <blockquote class="cq-excerpt"><p>“Product, price, performance and professionalism ..what else is there? they were my first call in 2012 for a new furnace and my first call today for my new a/c system.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>New A/C system</dd></div>
+        <div><dt>Where</dt><dd>Indianapolis, IN (Angi listing)</dd></div>
+        <div><dt>Posted</dt><dd>April 2020 <span class="fine">(Month and year shown on the Angi review)</span></dd></div>
+        <div><dt>Platform</dt><dd>Angi review</dd></div>
+        <div><dt>Posted by</dt><dd>Angi reviewer (name withheld here)</dd></div>
+      </dl>
+      <p class="fine">Cost the reviewer entered on Angi: $5,200.</p>
+      
+      <a class="cq-shot" href="/img/consumer-quotes/cq-039.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-039.png" width="602" height="337" loading="lazy" alt="Screenshot of this Angi review post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.angi.com/companylist/us/in/indianapolis/one-hour-heating-and-air-conditioning--indianapolis-reviews-59859.htm" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-039</span></p>
+    </article>
+      <article class="cq-card cq-question" id="cq-038" data-company="One Hour Heating &amp; Air Conditioning" data-type="question" data-platform="Angi review" data-region="Midwest" data-year="2020" data-amount="300" data-date="2020-03">
+      <p class="cq-top"><span class="cq-badge">Question</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">&quot;over $ 300&quot; for two inspections (reviewer's recollection)</p>
+      <blockquote class="cq-excerpt"><p>“I don't remember the exact cost, but I believe it was over $ 300 for two inspections, one for the furnace and one later for the air conditioner.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Semi-annual inspection contract</dd></div>
+        <div><dt>Where</dt><dd>Indianapolis, IN (Angi listing)</dd></div>
+        <div><dt>Posted</dt><dd>March 2020 <span class="fine">(Month and year shown on the Angi review)</span></dd></div>
+        <div><dt>Platform</dt><dd>Angi review</dd></div>
+        <div><dt>Posted by</dt><dd>Angi reviewer (name withheld here)</dd></div>
+      </dl>
+      <p class="fine">Cost the reviewer entered on Angi: $150.</p>
+      
+      <a class="cq-shot" href="/img/consumer-quotes/cq-038.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-038.png" width="602" height="386" loading="lazy" alt="Screenshot of this Angi review post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.angi.com/companylist/us/in/indianapolis/one-hour-heating-and-air-conditioning--indianapolis-reviews-59859.htm" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-038</span></p>
+    </article>
+      <article class="cq-card cq-praise" id="cq-036" data-company="One Hour Heating &amp; Air Conditioning" data-type="praise" data-platform="Angi review" data-region="Midwest" data-year="2020" data-amount="7500" data-date="2020-01">
+      <p class="cq-top"><span class="cq-badge">Praise</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">$7,500</p>
+      <blockquote class="cq-excerpt"><p>“Blower went out on furnace. Decided to get a new furnace. They replaced the furnace and AC unit on the same day as the service call.”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Furnace and AC replaced same day</dd></div>
+        <div><dt>Where</dt><dd>Indianapolis, IN (Angi listing)</dd></div>
+        <div><dt>Posted</dt><dd>January 2020 <span class="fine">(Month and year shown on the Angi review)</span></dd></div>
+        <div><dt>Platform</dt><dd>Angi review</dd></div>
+        <div><dt>Posted by</dt><dd>Angi reviewer (name withheld here)</dd></div>
+      </dl>
+      <p class="fine">Cost the reviewer entered on Angi: $7,500.</p>
+      
+      <a class="cq-shot" href="/img/consumer-quotes/cq-036.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-036.png" width="602" height="289" loading="lazy" alt="Screenshot of this Angi review post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.angi.com/companylist/us/in/indianapolis/one-hour-heating-and-air-conditioning--indianapolis-reviews-59859.htm" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-036</span></p>
+    </article>
+      <article class="cq-card cq-praise" id="cq-037" data-company="One Hour Heating &amp; Air Conditioning" data-type="praise" data-platform="Angi review" data-region="Midwest" data-year="2020" data-amount="1000" data-date="2020-01">
+      <p class="cq-top"><span class="cq-badge">Praise</span> <strong>One Hour Heating &amp; Air Conditioning</strong></p>
+      <p class="cq-amount">$1,000</p>
+      <blockquote class="cq-excerpt"><p>“Great professional and knowledgeable. Wore clean footies over shoes and identified, found motor same day and installed without issues”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>Furnace motor replacement</dd></div>
+        <div><dt>Where</dt><dd>Indianapolis, IN (Angi listing)</dd></div>
+        <div><dt>Posted</dt><dd>January 2020 <span class="fine">(Month and year shown on the Angi review)</span></dd></div>
+        <div><dt>Platform</dt><dd>Angi review</dd></div>
+        <div><dt>Posted by</dt><dd>Angi reviewer (name withheld here)</dd></div>
+      </dl>
+      <p class="fine">Cost the reviewer entered on Angi: $1,000.</p>
+      
+      <a class="cq-shot" href="/img/consumer-quotes/cq-037.png" target="_blank" rel="noopener"><img src="/img/consumer-quotes/cq-037.png" width="602" height="289" loading="lazy" alt="Screenshot of this Angi review post, with names and contact details blacked out"><span>Open screenshot full size</span></a>
+      <p class="cq-source"><a href="https://www.angi.com/companylist/us/in/indianapolis/one-hour-heating-and-air-conditioning--indianapolis-reviews-59859.htm" rel="noopener noreferrer nofollow" target="_blank">Source</a> · <span class="fine">retrieved 2026-12-10 · cq-037</span></p>
+    </article>
+    </div>
+    <p class="fine">Collected 2026-12-10. Sources tried that could not be read are listed in the data file. Reddit pages could not be loaded directly, so Reddit cards have no screenshot unless an archived snapshot was available.</p>
   </section>
     <form id="compare-feedback" class="feedback no-print" data-tool="quote-compare" hidden>
     <h3>Was this useful?</h3>

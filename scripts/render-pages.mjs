@@ -1,9 +1,11 @@
+import { readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { INDEXNOW_KEY, INDEXNOW_FILENAME, INDEXNOW_PATH, INDEXNOW_WELL_KNOWN_PATH } from "../lib/indexnow.mjs";
 import { CANONICAL_HOST, CANONICAL_ORIGIN, FEED_PATH, PATHS } from "../lib/paths.mjs";
 import { renderRss } from "../lib/rss.mjs";
 import { jpegRefuseCopy, QUOTE_FIELDS } from "../public/js/engine.js";
+import { POST_TYPES, dateText, sortConsumer } from "../public/js/consumer-core.js";
 import { writeSocialCard } from "./social-card.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -742,13 +744,13 @@ function regionalSection() {
   return `<section id="regional-quotes" class="regional" aria-labelledby="rq-title">
     <p class="kicker">Public reference data, 2026</p>
     <h2 id="rq-title">Regional HVAC reference prices: Midwest and East Coast</h2>
-    <p class="lede">Published 2026 prices, coupons, financing offers and cost guides for Peterman Brothers, One Hour Heating &amp; Air Conditioning and Williams Comfort Air, plus regional cost guides for the same areas. Every row links to its source.</p>
+    <p class="lede">Published 2026 prices, coupons, financing offers and cost guides for Peterman Brothers, One Hour Heating &amp; Air Conditioning and Williams Comfort Air, plus regional cost guides for the same areas and customer-reported amounts from the cited posts below. Every row links to its source.</p>
     <div class="callout"><p><strong>This is public reference data, not a quote.</strong> Prices vary by home, equipment, venting, ductwork, permits and date. Coupons are amounts off, not prices. A monthly payment is not an installed price. The three companies named here publish few fixed installation prices; where they do not, the cost-guide rows give the regional range instead. <a href="/data/regional-quotes-2026.json">Read the raw data file</a>.</p></div>
     <p data-rq-status class="fine">Loading the reference data…</p>
     <noscript><p class="fine">The chart needs JavaScript. The full data set is at <a href="/data/regional-quotes-2026.json">/data/regional-quotes-2026.json</a>.</p></noscript>
     <div data-rq-app hidden>
       <div class="rq-filters" role="group" aria-label="Filter the reference data">
-        ${sel("region", "Region")}${sel("state", "State")}${sel("company", "Company")}${sel("job", "Job type")}${sel("month", "Month published or observed")}${sel("source", "Source type")}
+        ${sel("region", "Region")}${sel("state", "State")}${sel("company", "Company")}${sel("job", "Job type")}${sel("month", "Month published or observed")}${sel("year", "Year")}${sel("source", "Source type")}
         ${fixed("scale", "Dollar scale", [["linear", "Linear"], ["log", "Logarithmic"]])}
         ${fixed("sort", "Sort rows by", [["cost", "Cost, low to high"], ["cost_desc", "Cost, high to low"], ["company", "Company"], ["region", "Region and state"], ["job", "Job type"], ["date", "Date, newest first"]])}
         ${fixed("group", "Group rows by", [["none", "No grouping"], ["company", "Company"], ["region", "Region"], ["job", "Job type"]])}
@@ -762,7 +764,7 @@ function regionalSection() {
         <div class="actions"><button class="btn secondary" type="button" data-rq="reset">Reset filters</button><button class="btn secondary" type="button" data-rq="download">Download filtered CSV</button></div>
       </div>
       <p class="rq-summary" data-rq="summary" aria-live="polite"></p>
-      <div class="rq-legend" aria-hidden="true"><span><i class="sw sw-navy"></i> Company price or fee</span><span><i class="sw sw-red"></i> Coupon $ off</span><span><i class="sw sw-blue"></i> Regional cost guide</span><span><i class="sw sw-tick"></i> Guide average</span></div>
+      <div class="rq-legend" aria-hidden="true"><span><i class="sw sw-navy"></i> Company price or fee</span><span><i class="sw sw-red"></i> Coupon $ off</span><span><i class="sw sw-blue"></i> Regional cost guide</span><span><i class="sw sw-tick"></i> Guide average</span><span><i class="sw sw-customer"></i> Customer-reported (not verified)</span></div>
       <div class="rq-chart-wrap"><svg data-rq="chart" role="img" preserveAspectRatio="xMinYMin meet"></svg></div>
       <p class="fine" data-rq="chart-note"></p>
       <p class="sr-only" data-rq="live" aria-live="polite"></p>
@@ -771,8 +773,64 @@ function regionalSection() {
         <thead><tr><th scope="col">Company</th><th scope="col">Where</th><th scope="col">Region</th><th scope="col">Job</th><th scope="col">Amount</th><th scope="col">Source type</th><th scope="col">Date</th><th scope="col">What is included and conditions</th><th scope="col">Source</th></tr></thead>
         <tbody data-rq="rows"></tbody>
       </table></div>
-      <p class="fine">Dates: company and franchise pages carry no date, so they show the day they were read (2026-12-04). Cost guides show the date the publisher gives. Peterman Brothers and Williams Comfort Air publish no fixed installation price, and no customer-reported quotes are included because they could not be verified.</p>
+      <p class="fine">Dates: company and franchise pages carry no date, so they show the day they were read (2026-12-04). Cost guides show the date the publisher gives. Peterman Brothers and Williams Comfort Air publish no fixed installation price. Customer-reported rows come from the cited posts below; they show the year the post was made, are not verified, and are drawn as white dots or bars with a red outline.</p>
     </div>
+  </section>`;
+}
+
+const consumerData = JSON.parse(readFileSync(path.join(publicDir, "data", "consumer-quotes.json"), "utf8"));
+
+function consumerCard(e) {
+  const shot = e.screenshot
+    ? `<a class="cq-shot" href="${esc(e.screenshot)}" target="_blank" rel="noopener"><img src="${esc(e.screenshot)}" width="${e.screenshot_width}" height="${e.screenshot_height}" loading="lazy" alt="Screenshot of this ${esc(e.platform)} post, with names and contact details blacked out"><span>Open screenshot full size</span></a>`
+    : `<p class="fine cq-noshot">No screenshot: ${esc(e.screenshot_note || "the page could not be captured")}.</p>`;
+  const where = e.community ? `${esc(e.platform)} · ${esc(e.community)}` : esc(e.platform);
+  const archive = e.archive_url ? ` · <a href="${esc(e.archive_url)}" rel="noopener noreferrer" target="_blank">Archived copy</a>` : "";
+  return `<article class="cq-card cq-${esc(e.type)}" id="${esc(e.id)}" data-company="${esc(e.company)}" data-type="${esc(e.type)}" data-platform="${esc(e.platform)}" data-region="${esc(e.region)}" data-year="${esc(String(e.post_date).slice(0, 4))}" data-amount="${Number.isFinite(e.low) ? (e.low + e.high) / 2 : ""}" data-date="${esc(e.post_date)}">
+      <p class="cq-top"><span class="cq-badge">${esc(POST_TYPES[e.type] || e.type)}</span> <strong>${esc(e.company)}</strong></p>
+      <p class="cq-amount">${esc(e.amount_text)}</p>
+      <blockquote class="cq-excerpt"><p>“${esc(e.excerpt)}”</p></blockquote>
+      <dl class="cq-meta">
+        <div><dt>Job</dt><dd>${esc(e.job_label)}</dd></div>
+        <div><dt>Where</dt><dd>${esc(e.city)}</dd></div>
+        <div><dt>Posted</dt><dd>${esc(dateText(e))}${e.date_precision === "day" ? "" : ` <span class="fine">(${esc(e.date_basis)})</span>`}</dd></div>
+        <div><dt>Platform</dt><dd>${where}</dd></div>
+        <div><dt>Posted by</dt><dd>${esc(e.author)}</dd></div>
+      </dl>
+      ${e.notes ? `<p class="fine">${esc(e.notes)}</p>` : ""}
+      ${e.business_response ? `<p class="fine">${esc(e.business_response)}</p>` : ""}
+      ${shot}
+      <p class="cq-source"><a href="${esc(e.url)}" rel="noopener noreferrer nofollow" target="_blank">Source</a>${archive} · <span class="fine">retrieved ${esc(e.retrieved_at)} · ${esc(e.id)}</span></p>
+    </article>`;
+}
+
+function consumerSection() {
+  const entries = sortConsumer(consumerData.entries, "date");
+  const count = (key, value) => consumerData.entries.filter((e) => e[key] === value).length;
+  const opts = (values) => values.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
+  const companies = [...new Set(consumerData.entries.map((e) => e.company))].sort();
+  const platforms = [...new Set(consumerData.entries.map((e) => e.platform))].sort();
+  const years = [...new Set(consumerData.entries.map((e) => String(e.post_date).slice(0, 4)))].sort().reverse();
+  return `<section id="consumer-quotes" class="consumer" aria-labelledby="cq-title">
+    <p class="kicker">Customer-reported, cited</p>
+    <h2 id="cq-title">What customers say they were quoted: ${consumerData.entries.length} cited posts</h2>
+    <p class="lede">Public posts from Reddit, BBB complaints and Angi reviews that mention Peterman Brothers, Williams Comfort Air or One Hour Heating &amp; Air Conditioning, most with a dollar figure. Each card quotes a short excerpt word for word and links to the original post.</p>
+    <div class="callout cq-disclaimer"><p><strong>These are individual customer posts, not verified by furnaceisntfree.com.</strong> They are quoted for public-interest commentary on how HVAC quotes are presented. The companies may dispute them, and several BBB complaints carry a company response or were marked resolved. A post is one person's account of one job, not a price list. Names, faces, addresses, phone numbers and emails are left out or blacked out. <a href="/data/consumer-quotes.json">Read the raw data file</a>.</p></div>
+    <p class="fine">${count("company", "Peterman Brothers")} Peterman Brothers · ${count("company", "Williams Comfort Air")} Williams Comfort Air · ${count("company", "One Hour Heating & Air Conditioning")} One Hour · ${count("type", "complaint")} complaints · ${count("type", "quote")} quotes · ${count("type", "question")} questions · ${count("type", "praise")} praise. Posts with a dollar figure also appear in the chart above as “Customer-reported”.</p>
+    <div class="cq-filters" role="group" aria-label="Filter customer posts" data-cq-filters hidden>
+      <div class="field"><label for="cq-company">Company</label><select id="cq-company" data-cq="company"><option value="">All companies</option>${opts(companies.map((c) => [c, c]))}</select></div>
+      <div class="field"><label for="cq-type">Post type</label><select id="cq-type" data-cq="type"><option value="">All types</option>${opts(Object.entries(POST_TYPES))}</select></div>
+      <div class="field"><label for="cq-platform">Platform</label><select id="cq-platform" data-cq="platform"><option value="">All platforms</option>${opts(platforms.map((p) => [p, p]))}</select></div>
+      <div class="field"><label for="cq-region">Region</label><select id="cq-region" data-cq="region"><option value="">All regions</option>${opts([["Midwest", "Midwest"], ["East Coast", "East Coast"]])}</select></div>
+      <div class="field"><label for="cq-year">Year posted</label><select id="cq-year" data-cq="year"><option value="">All years</option>${opts(years.map((y) => [y, y]))}</select></div>
+      <div class="field"><label for="cq-sort">Sort</label><select id="cq-sort" data-cq="sort">${opts([["date", "Newest first"], ["amount", "Largest amount first"], ["company", "Company"]])}</select></div>
+      <label class="choice"><input type="checkbox" data-cq="withAmount"> Only posts with a dollar amount</label>
+      <p class="fine" data-cq="count" aria-live="polite"></p>
+    </div>
+    <div class="cq-grid" data-cq="grid">
+      ${entries.map(consumerCard).join("\n      ")}
+    </div>
+    <p class="fine">Collected ${esc(consumerData.meta.retrieved_at)}. Sources tried that could not be read are listed in the data file. Reddit pages could not be loaded directly, so Reddit cards have no screenshot unless an archived snapshot was available.</p>
   </section>`;
 }
 
@@ -794,6 +852,7 @@ pages.push({
     <div id="compare-summary" class="results" aria-live="polite"></div>
     <p class="fine">The download labels every line as what you typed or as unknown. It is not an independent verification of the quotes.</p>
     ${regionalSection()}
+    ${consumerSection()}
     ${feedback("compare-feedback", "quote-compare")}
     <h2>Usefulness on this server</h2>
     <div class="meter" data-meter><p>Loading counts…</p></div>
