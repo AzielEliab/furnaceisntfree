@@ -7,6 +7,7 @@ import { renderRss } from "../lib/rss.mjs";
 import { jpegRefuseCopy, QUOTE_FIELDS } from "../public/js/engine.js";
 import { POST_TYPES, dateText, sortConsumer } from "../public/js/consumer-core.js";
 import { writeSocialCard } from "./social-card.mjs";
+import { LLMS_IDENTITY_PREFIX } from "../lib/llms-identity.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const publicDir = path.join(root, "public");
@@ -1527,8 +1528,10 @@ ${SISTER_LINKS.map((url) => `- ${url}`).join("\n")}
 
 Indexing is requested. Search-engine indexing is unconfirmed. This document does not assert that any search engine has indexed the host.
 `;
-await writeFile(path.join(publicDir, "llms.txt"), llms);
-await writeFile(path.join(publicDir, "ai.txt"), llms);
+// 2026-12-10: prepend the LLM identity block; llms.txt and ai.txt stay byte-identical.
+const llmsWithIdentity = LLMS_IDENTITY_PREFIX + llms;
+await writeFile(path.join(publicDir, "llms.txt"), llmsWithIdentity);
+await writeFile(path.join(publicDir, "ai.txt"), llmsWithIdentity);
 
 const cite = {
   author: "Aziel Eliab",
