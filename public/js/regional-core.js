@@ -17,7 +17,8 @@ export const SOURCE_LABELS = {
   financing_offer: "Financing offer",
   membership_price: "Membership price",
   cost_guide: "Regional cost guide",
-  news_guide: "News / local guide"
+  news_guide: "News / local guide",
+  customer_reported: "Customer-reported (post, review or complaint)"
 };
 
 export const KIND_LABELS = {
@@ -49,7 +50,7 @@ export function plottable(entry, kinds = DEFAULT_KINDS) {
 }
 
 export function emptyFilters(maxCost) {
-  return { region: "", state: "", company: "", job: "", month: "", source: "", minCost: 0, maxCost, kinds: [...DEFAULT_KINDS] };
+  return { region: "", state: "", company: "", job: "", month: "", year: "", source: "", minCost: 0, maxCost, kinds: [...DEFAULT_KINDS] };
 }
 
 /**
@@ -68,6 +69,10 @@ export function filterEntries(entries, f, fullMax = f.maxCost) {
     if (f.month) {
       const m = monthOf(e.date);
       if (!m || String(m.month) !== String(f.month)) return false;
+    }
+    if (f.year) {
+      const m = monthOf(e.date);
+      if (!m || String(m.year) !== String(f.year)) return false;
     }
     if (!hasUsd(e)) return !narrowed;
     return e.high >= f.minCost && e.low <= f.maxCost;
