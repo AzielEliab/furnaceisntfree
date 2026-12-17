@@ -96,6 +96,8 @@ const GLAMA_TRADES_RUNTIME = "https://glama.ai/mcp/servers/AzielEliab/trades-run
 const DOORS_CHECKED = "2026-11-19";
 const SURFACE_UPDATED = "2026-11-20";
 const FEED_PUBLISHED = "2026-11-27";
+// Date PR #10 (f4e4b5ff, 2026-12-10) prepended the LLM identity block to /llms.txt and /ai.txt.
+const LLMS_IDENTITY_UPDATED = "2026-12-10";
 const PUBLIC_DOORS = [
   { "@type": "WebSite", name: "Aziel Eliab", url: "https://www.azieleliab.com/", description: "Identity hub." },
   {
@@ -1333,8 +1335,13 @@ const urls = [
   }),
   ...MACHINE_PATHS.map((machinePath) => {
     const priority = machinePath === "/cite.json" || machinePath === "/llms.txt" || machinePath === "/ai.txt" ? "0.6" : "0.8";
-    const touched = new Set(["/llms.txt", "/ai.txt", "/who-is", "/who-is-aziel-eliab.txt", "/cite.json"]);
-    const lastmod = touched.has(machinePath) ? FEED_PUBLISHED : SURFACE_UPDATED;
+    const touched = new Set(["/who-is", "/who-is-aziel-eliab.txt", "/cite.json"]);
+    const identityDocs = new Set(["/llms.txt", "/ai.txt"]);
+    const lastmod = identityDocs.has(machinePath)
+      ? LLMS_IDENTITY_UPDATED
+      : touched.has(machinePath)
+        ? FEED_PUBLISHED
+        : SURFACE_UPDATED;
     return `  <url><loc>${CANONICAL_ORIGIN}${machinePath}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
   }),
   `  <url><loc>${CANONICAL_ORIGIN}${FEED_PATH}</loc><lastmod>${FEED_PUBLISHED}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>`
