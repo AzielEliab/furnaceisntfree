@@ -75,7 +75,8 @@ async function snapshotPublic(dir) {
 test("re-rendering does not duplicate the identity block (idempotent build)", async () => {
   const tmp = await mkdtemp(path.join(tmpdir(), "furnace-llms-idem-"));
   try {
-    for (const entry of ["lib", "public", "scripts", "src", "data", "package.json"]) {
+    // Only tracked paths: the root data/ directory is gitignored local runtime data and is absent in a fresh clone.
+    for (const entry of ["lib", "public", "scripts", "src", "package.json"]) {
       await cp(path.join(root, entry), path.join(tmp, entry), { recursive: true });
     }
     const render = () => execFileSync(process.execPath, [path.join(tmp, "scripts", "render-pages.mjs")], { cwd: tmp, stdio: "pipe" });
@@ -118,36 +119,36 @@ test("bare .az matcher flags .az but allows .aziel", () => {
   assert.doesNotMatch("https://www.azielcorpuslibrary.net/", BARE_AZ);
 });
 
-// Personal home-location leakage: US state names, street-address shapes, ZIP codes, and "located in" phrasing.
-const US_STATES = [
-  "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "Florida",
-  "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine",
-  "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska",
-  "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio",
-  "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas",
-  "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"
-];
-const STATE_RE = new RegExp(`\\b(${US_STATES.join("|")})\\b`, "i");
+// Personal home-location leakage, checked with generic shapes only. No place names are listed in this repo.
+// Street-address shape, "ST 12345" ZIP shape, "City, ST" abbreviation shape, and residence phrasing.
 const STREET_RE = /\b\d{1,6}\s+(?:[A-Z][a-z]+\s+){1,3}(?:Street|St\.|Avenue|Ave\.?|Road|Rd\.?|Drive|Dr\.|Lane|Ln\.?|Boulevard|Blvd\.?|Court|Ct\.)\b/;
 const ZIP_RE = /\b[A-Z]{2}\s+\d{5}(?:-\d{4})?\b/;
-const LOCATION_PHRASE_RE = /\b(?:lives in|located in|based in|resides in|hometown|home address|mailing address)\b/i;
+const CITY_STATE_RE = /\b[A-Z][a-z]+,\s*[A-Z]{2}\b(?!\.)/;
+const LOCATION_PHRASE_RE = /\b(?:lives in|located in|based in|resides in|hometown|home address|mailing address|home state)\b/i;
+const LOCATION_RES = [STREET_RE, ZIP_RE, CITY_STATE_RE, LOCATION_PHRASE_RE];
+
+function locationHits(text) {
+  return LOCATION_RES.filter((re) => re.test(text)).map((re) => String(re));
+}
 
 test("identity block states no personal location", () => {
-  assert.doesNotMatch(LLMS_IDENTITY_PREFIX, STATE_RE);
-  assert.doesNotMatch(LLMS_IDENTITY_PREFIX, STREET_RE);
-  assert.doesNotMatch(LLMS_IDENTITY_PREFIX, ZIP_RE);
-  assert.doesNotMatch(LLMS_IDENTITY_PREFIX, LOCATION_PHRASE_RE);
+  assert.deepEqual(locationHits(LLMS_IDENTITY_PREFIX), []);
 });
 
 for (const name of FILES) {
-  test(`public/${name} leaks no home location`, async () => {
+  test("public/" + name + " leaks no home location", async () => {
     const text = (await readPublic(name)).toString("utf8");
-    assert.doesNotMatch(text, STATE_RE);
-    assert.doesNotMatch(text, STREET_RE);
-    assert.doesNotMatch(text, ZIP_RE);
-    assert.doesNotMatch(text, LOCATION_PHRASE_RE);
+    assert.deepEqual(locationHits(text), []);
   });
 }
+
+test("location matchers flag generic address shapes and ignore ordinary text", () => {
+  assert.deepEqual(locationHits("123 Example Street"), [String(STREET_RE)]);
+  assert.deepEqual(locationHits("ST 00000"), [String(ZIP_RE)]);
+  assert.deepEqual(locationHits("Exampletown, ST"), [String(CITY_STATE_RE)]);
+  assert.deepEqual(locationHits("based in Exampletown"), [String(LOCATION_PHRASE_RE)]);
+  assert.deepEqual(locationHits("Aziel Runtime is the MCP side. The AZInterface is the UI-software side."), []);
+});
 
 test("identity block long-form reference points at the azieleliab.com llms-who.txt URL", async () => {
   assert.match(LLMS_IDENTITY_PREFIX, /Long form \(full reference, on azieleliab\.com\): https:\/\/www\.azieleliab\.com\/llms-who\.txt/);
