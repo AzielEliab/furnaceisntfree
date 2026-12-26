@@ -314,6 +314,88 @@
           }
         }
       ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://furnaceisntfree.com/marketing-tactics/#webpage",
+      "url": "https://furnaceisntfree.com/marketing-tactics/",
+      "name": "HVAC Marketing Tactics: $49 Tune-Ups, Free Furnace Deals & Monthly Payments",
+      "isPartOf": {
+        "@id": "https://furnaceisntfree.com/#website"
+      },
+      "author": {
+        "@id": "https://www.azieleliab.com/#aziel"
+      },
+      "dateModified": "2026-12-25",
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "@id": "https://furnaceisntfree.com/marketing-tactics/#mt-01",
+          "name": "The cheap tune-up or inspection that opens the door"
+        },
+        {
+          "@type": "WebPageElement",
+          "@id": "https://furnaceisntfree.com/marketing-tactics/#mt-02",
+          "name": "\"Free furnace\" when you buy the complete system"
+        },
+        {
+          "@type": "WebPageElement",
+          "@id": "https://furnaceisntfree.com/marketing-tactics/#mt-03",
+          "name": "Monthly-payment teasers instead of the installed price"
+        },
+        {
+          "@type": "WebPageElement",
+          "@id": "https://furnaceisntfree.com/marketing-tactics/#mt-04",
+          "name": "\"Limited Time Offer\" and expiring coupons"
+        },
+        {
+          "@type": "WebPageElement",
+          "@id": "https://furnaceisntfree.com/marketing-tactics/#mt-05",
+          "name": "Free second opinions and fees waived only with a repair"
+        },
+        {
+          "@type": "WebPageElement",
+          "@id": "https://furnaceisntfree.com/marketing-tactics/#mt-06",
+          "name": "Membership clubs that make the company the default choice"
+        },
+        {
+          "@type": "WebPageElement",
+          "@id": "https://furnaceisntfree.com/marketing-tactics/#mt-07",
+          "name": "\"Before winter\" timing and rebate or utility-program framing"
+        },
+        {
+          "@type": "WebPageElement",
+          "@id": "https://furnaceisntfree.com/marketing-tactics/#mt-08",
+          "name": "Tier discounts: \"Deluxe or Better\" and good-better-best packages"
+        },
+        {
+          "@type": "WebPageElement",
+          "@id": "https://furnaceisntfree.com/marketing-tactics/#mt-09",
+          "name": "Add-ons with a stated \"value\": duct cleaning, humidifiers, air-quality packages"
+        },
+        {
+          "@type": "WebPageElement",
+          "@id": "https://furnaceisntfree.com/marketing-tactics/#mt-10",
+          "name": "From a service call to a replacement sale"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://furnaceisntfree.com/compare-quotes/#customer-posts",
+      "name": "Customer-reported HVAC quotes, complaints and questions: Peterman Brothers, Williams Comfort Air, One Hour Heating & Air Conditioning",
+      "url": "https://furnaceisntfree.com/compare-quotes/#consumer-quotes",
+      "creator": {
+        "@id": "https://www.azieleliab.com/#aziel"
+      },
+      "isAccessibleForFree": true,
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://furnaceisntfree.com/data/consumer-quotes.json"
+        }
+      ]
     }
   ]
 }

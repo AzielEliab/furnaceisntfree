@@ -357,6 +357,109 @@
     }
   },
   "reviewed": "2026-10-31",
+  "pages": [
+    {
+      "url": "https://furnaceisntfree.com/",
+      "title": "Free Furnace With AC Offers & HVAC Quotes Explained | The Furnace Isn't Free",
+      "updated": "2026-12-25"
+    },
+    {
+      "url": "https://furnaceisntfree.com/how-the-offer-works/",
+      "title": "How Free-Furnace Offers Work | Installed Cost",
+      "updated": "2026-11-05"
+    },
+    {
+      "url": "https://furnaceisntfree.com/the-numbers/",
+      "title": "Furnace Cost Calculator | Equipment, Labor & Allowance",
+      "updated": "2026-11-05"
+    },
+    {
+      "url": "https://furnaceisntfree.com/compare-quotes/",
+      "title": "Compare HVAC Quotes: Peterman Brothers, Williams Comfort Air & One Hour",
+      "updated": "2026-12-25"
+    },
+    {
+      "url": "https://furnaceisntfree.com/marketing-tactics/",
+      "title": "HVAC Marketing Tactics: $49 Tune-Ups, Free Furnace Deals & Monthly Payments",
+      "updated": "2026-12-25"
+    },
+    {
+      "url": "https://furnaceisntfree.com/checklist/",
+      "title": "Homeowner HVAC checklist | Questions before you authorize work",
+      "updated": "2026-10-31"
+    },
+    {
+      "url": "https://furnaceisntfree.com/repair-or-replace/",
+      "title": "Should I replace my furnace? Questions to ask first",
+      "updated": "2026-10-31"
+    },
+    {
+      "url": "https://furnaceisntfree.com/discount-reality-check/",
+      "title": "HVAC Discount Reality Check | Offer Terms",
+      "updated": "2026-11-05"
+    },
+    {
+      "url": "https://furnaceisntfree.com/evidence/",
+      "title": "Evidence and method | Business Ambiguity Lattice",
+      "updated": "2026-10-31"
+    },
+    {
+      "url": "https://furnaceisntfree.com/submit/",
+      "title": "Submit an HVAC offer privately",
+      "updated": "2026-10-31"
+    },
+    {
+      "url": "https://furnaceisntfree.com/aziel/",
+      "title": "AZIEL | One ecosystem, multiple doors",
+      "updated": "2026-11-20"
+    },
+    {
+      "url": "https://furnaceisntfree.com/about/",
+      "title": "About and contact | The Furnace Isn't Free",
+      "updated": "2026-11-06"
+    },
+    {
+      "url": "https://furnaceisntfree.com/privacy/",
+      "title": "Privacy | The Furnace Isn't Free",
+      "updated": "2026-10-31"
+    },
+    {
+      "url": "https://furnaceisntfree.com/terms/",
+      "title": "Terms | The Furnace Isn't Free",
+      "updated": "2026-10-31"
+    },
+    {
+      "url": "https://furnaceisntfree.com/editorial/",
+      "title": "Editorial disclosure | The Furnace Isn't Free",
+      "updated": "2026-10-31"
+    },
+    {
+      "url": "https://furnaceisntfree.com/corrections/",
+      "title": "Corrections | The Furnace Isn't Free",
+      "updated": "2026-10-31"
+    },
+    {
+      "url": "https://furnaceisntfree.com/stats/",
+      "title": "View and usefulness counts | The Furnace Isn't Free",
+      "updated": "2026-10-31"
+    }
+  ],
+  "datasets": [
+    {
+      "url": "https://furnaceisntfree.com/data/consumer-quotes.json",
+      "page": "https://furnaceisntfree.com/compare-quotes/#consumer-quotes",
+      "name": "Customer-reported HVAC quotes, complaints and questions: Peterman Brothers, Williams Comfort Air, One Hour Heating & Air Conditioning",
+      "count": 70,
+      "updated": "2026-12-25"
+    },
+    {
+      "url": "https://furnaceisntfree.com/data/marketing-tactics-2026.json",
+      "page": "https://furnaceisntfree.com/marketing-tactics/",
+      "name": "10 HVAC marketing tactics circulating in late 2026, explained",
+      "count": 10,
+      "updated": "2026-12-25"
+    }
+  ],
   "doors_checked": "2026-11-19",
   "note": "One project in the Aziel Eliab ecosystem. Person @id is the single person node. alternateName values are that same person. Official hubs are subjectOf and sameAs. They are not extra @id values. This file does not restate other projects' catalogs. furnaceisntfree.com is live and deployed. Search-engine indexing is unconfirmed. MirageGrid is mesh-only and public_icann is false. Trades Runtime does not state live_backends or pilot_started."
 }

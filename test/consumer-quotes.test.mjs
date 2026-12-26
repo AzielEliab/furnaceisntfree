@@ -10,10 +10,10 @@ const publicDir = path.resolve("public");
 const data = JSON.parse(await readFile(path.join(publicDir, "data", "consumer-quotes.json"), "utf8"));
 const entries = data.entries;
 const COMPANIES = ["Peterman Brothers", "Williams Comfort Air", "One Hour Heating & Air Conditioning"];
-const PLATFORMS = ["Reddit", "BBB complaint", "Angi review"];
+const PLATFORMS = ["Reddit", "BBB complaint", "Angi review", "Nextdoor post"];
 
 test("consumer quotes: schema, ids, dates and https sources", () => {
-  assert.ok(entries.length > 0 && entries.length <= 50, "between 1 and 50 entries");
+  assert.ok(entries.length > 0 && entries.length === 70, "between 1 and 70 entries");
   const ids = new Set();
   for (const e of entries) {
     for (const key of ["id", "company", "region", "state", "city", "job_type", "job_label", "type", "excerpt", "post_date", "date_precision", "date_basis", "platform", "author", "url", "retrieved_at", "amount_text"]) {
@@ -53,7 +53,7 @@ test("consumer quotes: no personal data in any field", () => {
       assert.equal(looksLikePii(value), false, `${e.id}.${key} looks like it holds a phone number or email`);
     }
     // Only pseudonymous handles: Reddit u/ names, or a generic label.
-    assert.ok(/^u\/[A-Za-z0-9_-]+$/.test(e.author) || /^(Original poster \(Reddit\)|BBB complainant|Angi reviewer)/.test(e.author), `${e.id} author label`);
+    assert.ok(/^u\/[A-Za-z0-9_-]+$/.test(e.author) || /^(Original poster \(Reddit\)|BBB complainant|Angi reviewer|Nextdoor neighbor)/.test(e.author), `${e.id} author label`);
     for (const banned of ["email", "phone", "address", "full_name", "name"]) assert.equal(banned in e, false, `${e.id} must not carry ${banned}`);
   }
   assert.equal(looksLikePii("call 317-555-0100"), true);
@@ -133,4 +133,15 @@ test("compare-quotes page renders the customer section with disclaimer, cards, s
   assert.ok(html.includes('data-rq="year"'));
   const ui = await readFile(path.join(publicDir, "js", "ui.js"), "utf8");
   assert.ok(ui.includes("/js/consumer-quotes.js"));
+});
+
+test("consumer quotes: 70 posts, cq-001 to cq-070, and no repeated excerpt", () => {
+  assert.equal(entries.length, 70);
+  const ids = entries.map((e) => e.id).sort();
+  assert.deepEqual(ids, Array.from({ length: 70 }, (_, i) => `cq-${String(i + 1).padStart(3, "0")}`));
+  const excerpts = new Set(entries.map((e) => e.excerpt.trim().toLowerCase()));
+  assert.equal(excerpts.size, entries.length, "excerpts are distinct posts");
+  const added = entries.filter((e) => e.id >= "cq-051");
+  assert.equal(added.length, 20);
+  for (const e of added) assert.equal(e.retrieved_at, "2026-12-25", `${e.id} retrieved_at`);
 });
