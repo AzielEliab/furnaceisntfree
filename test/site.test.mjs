@@ -381,8 +381,8 @@ test("discovery files allow indexing signals and cite the person id", async () =
     return match[1];
   };
   assert.equal(lastmod("https://furnaceisntfree.com/aziel/"), "2026-11-20");
-  assert.equal(lastmod("https://furnaceisntfree.com/llms.txt"), "2026-11-27");
-  assert.equal(lastmod("https://furnaceisntfree.com/ai.txt"), "2026-11-27");
+  assert.equal(lastmod("https://furnaceisntfree.com/llms.txt"), "2026-12-10");
+  assert.equal(lastmod("https://furnaceisntfree.com/ai.txt"), "2026-12-10");
   assert.equal(lastmod("https://furnaceisntfree.com/rss.xml"), "2026-11-27");
   assert.equal(lastmod("https://furnaceisntfree.com/person.jsonld"), "2026-11-20");
   assert.equal(lastmod("https://furnaceisntfree.com/the-numbers/"), "2026-11-05");
