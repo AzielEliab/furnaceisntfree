@@ -459,3 +459,23 @@ th { color: var(--navy); }
 .cq-shot img { display: block; width: 100%; height: auto; max-height: 220px; object-fit: cover; object-position: top; background: var(--white); }
 .cq-shot span { display: block; font-size: 0.8rem; padding: 0.25rem 0.5rem; background: var(--navy); color: var(--white); }
 .cq-source { margin-top: auto !important; font-size: 0.9rem; }
+
+/* Marketing tactics page and cross-links (2026-12-25) */
+.on-this-page { background: var(--blue-soft); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 8px; padding: 0.75rem 1rem; margin: 1rem 0; }
+.on-this-page ul, .on-this-page ol { margin: 0.25rem 0; padding-left: 1.25rem; }
+.on-this-page h2 { margin-top: 0; font-size: 1.15rem; }
+.breadcrumb ol { list-style: none; display: flex; gap: 0.4rem; padding: 0; margin: 0 0 0.5rem; font-size: 0.9rem; }
+.breadcrumb li + li::before { content: "›"; margin-right: 0.4rem; color: var(--grey); }
+.link-list { padding-left: 1.25rem; }
+.mt-list { display: grid; gap: 1.25rem; margin: 1.5rem 0; }
+.mt-card { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 8px; padding: 1rem 1.25rem; scroll-margin-top: 1rem; }
+.mt-card h3 { margin: 0.3rem 0; color: var(--navy); }
+.mt-card h4 { margin: 0.9rem 0 0.25rem; color: var(--navy); font-size: 1rem; }
+.mt-card p { margin: 0.25rem 0; }
+.mt-top { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.mt-cat { font-size: 0.85rem; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 0.02em; }
+.mt-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 1.25rem; }
+.mt-cols > div:first-child { border-left: 3px solid var(--red); padding-left: 0.75rem; }
+.mt-cols > div:last-child { border-left: 3px solid var(--blue); padding-left: 0.75rem; }
+.mt-sources { font-size: 0.9rem; padding-left: 1.25rem; }
+.mt-sources a { overflow-wrap: anywhere; }

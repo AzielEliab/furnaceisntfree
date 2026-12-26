@@ -1,0 +1,439 @@
+{
+ "meta": {
+  "title": "10 HVAC marketing tactics circulating in late 2026, explained",
+  "retrieved_at": "2026-12-25",
+  "observed_window": "Late September to December 2026",
+  "disclaimer": "Consumer-education analysis of public offers and common sales practices, not legal advice. Offers change by location and date. Naming an offer does not mean the company broke any law or that every visit works this way.",
+  "method": [
+   "Company offer pages were read on 2026-12-25 and quoted as shown that day.",
+   "Articles are cited with their publication dates.",
+   "Customer posts are cited from the customer-posts data on /compare-quotes/."
+  ]
+ },
+ "tactics": [
+  {
+   "id": "mt-01",
+   "title": "The cheap tune-up or inspection that opens the door",
+   "category": "Loss leader",
+   "observed_window": "Offers live on company pages read 2026-12-25; a $59 tune-up fee is also named in a BBB complaint response.",
+   "pitch": "A furnace or HVAC check for a small flat price: \"$49 Furnace or Boiler Tune-Up\" (One Hour, Elma NY offers page), \"$53 \"Earn Your Trust\" HVAC Tune Up\" (Williams Comfort Air coupons), \"$89 Heating Performance Inspection\" (One Hour Indianapolis), \"$89.95 HVAC Inspection Regular price $119\" (One Hour Cincinnati), and \"$9.99 HVAC Home System Inspection\" (One Hour Naperville).",
+   "how_it_works": "The low price buys a visit, not a finished repair. Once a technician is in the basement, the visit can turn into a list of findings, repair options, or a replacement recommendation. The company earns back the discount if the visit leads to paid work. A BBB complaint response from Peterman Brothers refers to a \"$59 tune up fee\" on a visit where the heat exchanger was called compromised and replacement options were offered.",
+   "manipulation": "A small, fixed price lowers the barrier to letting a salesperson into the home, and the name of the offer (\"Earn Your Trust\") frames the visit as a relationship rather than a sales opportunity. The homeowner judges the visit by the $9.99 to $89 price, not by what may be recommended afterward.",
+   "red_flags": [
+    "The tune-up price is advertised, but the price of any repair found during it is not.",
+    "The visit ends with a replacement recommendation and a same-day discount.",
+    "You are asked to decide on a large repair or replacement before the technician leaves."
+   ],
+   "ask_instead": [
+    "What is included in the tune-up, and what will cost extra?",
+    "If you find a problem, will you give me the findings and prices in writing so I can get a second opinion?",
+    "Can I see the failed part or the test reading?"
+   ],
+   "sources": [
+    {
+     "url": "https://www.onehourheatandair.com/op-clarence/special-offers/",
+     "label": "One Hour Heating & Air Conditioning, Elma NY special offers: $49 Furnace or Boiler Tune-Up",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://williamscomfortair.com/coupons/",
+     "label": "Williams Comfort Air coupons: $53 \"Earn Your Trust\" HVAC Tune Up",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.onehourheatandair.com/indianapolis/special-offers/",
+     "label": "One Hour Heating & Air Conditioning of Indianapolis special offers: $89 Heating Performance Inspection",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.onehourheatandair.com/cincinnati/special-offers/",
+     "label": "One Hour Heating & Air Conditioning of Cincinnati special offers: $89.95 HVAC Inspection, regular price $119",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.onehourheatandair.com/naperville/special-offers/",
+     "label": "One Hour Heating & Air Conditioning of Naperville special offers: $9.99 HVAC Home System Inspection",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.bbb.org/us/in/greenwood/profile/heating-and-air-conditioning/peterman-brothers-heating-cooling-plumbing-electrical-0382-8033/complaints?page=5#0382_8033_22934971",
+     "label": "BBB complaint 0382_8033_22934971 against Peterman Brothers; company response names the $59 tune up fee",
+     "retrieved_at": "2026-12-25",
+     "published": "2025-02-12"
+    }
+   ]
+  },
+  {
+   "id": "mt-02",
+   "title": "\"Free furnace\" when you buy the complete system",
+   "category": "Bundled free offer",
+   "observed_window": "Live on Peterman Brothers location pages read 2026-12-25; the fine print shows an expiration of 11/30/2026.",
+   "pitch": "\"Free Furnace When We Install Your Complete System\" and \"Free Furnace when we install your HVAC system.\"",
+   "how_it_works": "The fine print says the promo \"requires installation of a full HVAC system and is in the form of a credit for the furnace unit, not to include labor, installation, warranty, or accessories.\" So the credit covers the furnace equipment only. Labor, installation, warranty and accessories are still charged, and the credit only exists if you buy the whole system. The same fine print lists a \"$500 credit\" that \"applies only to installed systems.\"",
+   "manipulation": "\"Free\" anchors attention on one item while the price of the bundle is not shown. A homeowner who only needed an air conditioner may buy a furnace they did not plan to replace, and a homeowner comparing prices cannot see what the furnace credit is worth without an itemized quote.",
+   "red_flags": [
+    "The word free appears without the installed price of the full system.",
+    "The credit is for equipment only.",
+    "You were quoted for one piece of equipment and offered a bundle instead."
+   ],
+   "ask_instead": [
+    "What is the total installed price of the full system, in writing?",
+    "What is the price if I replace only the equipment that needs replacing?",
+    "How much is the furnace credit in dollars, and which line items does it apply to?"
+   ],
+   "sources": [
+    {
+     "url": "https://petermanhvac.com/location/indianapolis/",
+     "label": "Peterman Brothers Indianapolis: Free Furnace When We Install Your Complete System, with offer details",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://petermanhvac.com/location/columbus-oh/",
+     "label": "Peterman Brothers Columbus, OH location page",
+     "retrieved_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "mt-03",
+   "title": "Monthly-payment teasers instead of the installed price",
+   "category": "Financing framing",
+   "observed_window": "Live on company coupon, financing and location pages read 2026-12-25.",
+   "pitch": "\"New Carrier Furnace or Heat Pump with Payments as low as $52/month\", \"$750 off New Carrier Air Conditioner and Payments As Low As $98 / Month\", \"Low Monthly Payments\", \"No-Interest Plans\", \"60 Days No Payments\", \"Up to 15 Yr Terms\".",
+   "how_it_works": "A monthly figure hides the total. $52 a month is $624 a year, and over a long term the payments can add up to far more than the cash price once interest and fees are counted. \"As low as\" applies only to qualifying buyers and plans. Deferred-payment offers such as \"60 Days No Payments\" can carry terms that charge interest back to the purchase date if the balance is not paid in time; the pages read here do not state those terms, so ask.",
+   "manipulation": "People compare monthly numbers more easily than totals, so a large installed price can feel small. Splitting the cost into payments moves the conversation away from whether the price is fair.",
+   "red_flags": [
+    "The monthly payment is shown but the total installed price is not.",
+    "\"As low as\" without the term, APR, or total of payments.",
+    "You are asked to sign financing before you see an itemized quote."
+   ],
+   "ask_instead": [
+    "What is the total installed price if I pay cash?",
+    "What is the APR, the term in months, and the total of all payments?",
+    "Is this deferred interest, and what happens if any balance remains at the end of the promotional period?"
+   ],
+   "sources": [
+    {
+     "url": "https://williamscomfortair.com/coupons/",
+     "label": "Williams Comfort Air coupons: payments as low as $52/month and $98/month",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://williamscomfortair.com/financing/",
+     "label": "Williams Comfort Air financing: Low Monthly Payments, No-Interest Plans",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://petermanhvac.com/location/indianapolis/",
+     "label": "Peterman Brothers Indianapolis: 60 Days No Payments, Up to 15 Yr Terms",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://petermanhvac.com/financing/",
+     "label": "Peterman Brothers financing page",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.onehourheatandair.com/indianapolis/financing/",
+     "label": "One Hour Heating & Air Conditioning of Indianapolis financing page",
+     "retrieved_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "mt-04",
+   "title": "\"Limited Time Offer\" and expiring coupons",
+   "category": "Urgency",
+   "observed_window": "Live on company offer pages read 2026-12-25; trade reporting on limited-time pricing published 2026-11-03.",
+   "pitch": "\"Limited Time Offer!\" appears beside the $89 heating inspection, the free second opinion and the indoor air quality discount on One Hour offer pages. Other coupons show \"Expires:\" with \"Click offer for details\" instead of a date.",
+   "how_it_works": "A deadline pushes a decision before the homeowner can compare quotes. When the expiration date is not printed, the homeowner cannot tell whether the offer really ends soon. An offer that keeps reappearing is not really limited.",
+   "manipulation": "Time pressure reduces comparison shopping. A discount that is about to vanish feels like a loss if you wait, even when the underlying price is high.",
+   "red_flags": [
+    "You are told the price is only good today or while the technician is in the home.",
+    "\"Limited time\" with no end date.",
+    "A discount that depends on signing now."
+   ],
+   "ask_instead": [
+    "What date does this offer end, and will it be in writing?",
+    "What is the price without the promotion?",
+    "Can I take the written quote home and compare it?"
+   ],
+   "sources": [
+    {
+     "url": "https://www.onehourheatandair.com/indianapolis/special-offers/",
+     "label": "One Hour Heating & Air Conditioning of Indianapolis special offers: Limited Time Offer",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.onehourheatandair.com/cincinnati/special-offers/",
+     "label": "One Hour Heating & Air Conditioning of Cincinnati special offers: Limited Time Offer",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://williamscomfortair.com/coupons/",
+     "label": "Williams Comfort Air coupons: Expires field says \"Click offer for details\"",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.ibtimes.com/private-equity-home-services-customer-trust-3809349",
+     "label": "IBTimes, 3 Nov 2026: Sales scripts, limited-time pricing, and objection-handling techniques",
+     "retrieved_at": "2026-12-25",
+     "published": "2026-11-03"
+    }
+   ]
+  },
+  {
+   "id": "mt-05",
+   "title": "Free second opinions and fees waived only with a repair",
+   "category": "Conditional free offer",
+   "observed_window": "Live on company offer pages read 2026-12-25.",
+   "pitch": "\"Free 2nd Opinions On All Competitors' estimates!\", \"FREE Second Opinion On Any Equipment Replacement Estimate\", \"Complimentary Second Opinion (Repairs/Installation)\", \"No Trip Fee With Completion of Repair\", \"$99 Service Call Fee waived with repair\".",
+   "how_it_works": "A second opinion on a competitor's estimate brings the homeowner back into a sales conversation with the company giving the opinion. A trip or service fee that is waived only when a repair is completed means the visit is free only if you buy something; if you decline the repair, the fee can apply.",
+   "manipulation": "\"Free\" sounds like neutral advice, but the company giving the second opinion can profit from replacing the competitor's quote with its own sale. A waived fee rewards agreeing to the repair on the spot.",
+   "red_flags": [
+    "The second opinion comes with a new replacement proposal.",
+    "The service fee is waived only if you approve the repair.",
+    "The fee amount is not stated before the visit."
+   ],
+   "ask_instead": [
+    "What is the diagnostic or trip fee if I do not go ahead with a repair?",
+    "Will your second opinion be written, including any test results?",
+    "Can an independent technician who does not sell replacements inspect it?"
+   ],
+   "sources": [
+    {
+     "url": "https://www.onehourheatandair.com/indianapolis/special-offers/",
+     "label": "One Hour Heating & Air Conditioning of Indianapolis special offers: Free 2nd Opinions, No Trip Fee With Completion of Repair",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.onehourheatandair.com/cincinnati/special-offers/",
+     "label": "One Hour Heating & Air Conditioning of Cincinnati special offers: FREE Second Opinion",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://williamscomfortair.com/coupons/",
+     "label": "Williams Comfort Air coupons: Complimentary Second Opinion",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.onehourheatandair.com/lansdale/special-offers/",
+     "label": "One Hour Heating & Air Conditioning of Lansdale special offers: $99 Service Call Fee waived with repair",
+     "retrieved_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "mt-06",
+   "title": "Membership clubs that make the company the default choice",
+   "category": "Membership / recurring revenue",
+   "observed_window": "Live on membership pages read 2026-12-25; customer posts about membership prices dated 2026-10-01 and 2026-10-23.",
+   "pitch": "\"Join today for as little as $18/month.\" Peterman Protection Club lists $18/month for a single system and $36/month for multi-system, a $0 member diagnostic fee versus $85 for non-members, and 15% off repairs. Williams True Comfort lists $18/month and $24/month plans. One Hour Naperville lists \"50% Off 1st Year Club Membership $19.99/month following the first year\".",
+   "how_it_works": "A monthly fee buys inspections, priority scheduling and discounts. The discount is measured against the company's own prices, so 15% off a high price can still cost more than another company's regular price. Members pay a diagnostic fee of $0 while non-members pay more, which makes calling a different company feel like paying extra. An October 2026 Reddit post compares plans at $12, $24 and $36 a month; a commenter works out $432 a year for the $36 plan.",
+   "manipulation": "Recurring fees build loyalty and repeat access to the home. Once a homeowner has paid for a year, using a competitor for the next repair feels like wasting the membership.",
+   "red_flags": [
+    "Discounts are stated as percentages without the regular price.",
+    "Auto-renewal or cancellation terms are unclear.",
+    "Maintenance visits promised by the plan are hard to schedule."
+   ],
+   "ask_instead": [
+    "What is the yearly cost, and does it renew automatically?",
+    "What exactly is included, and how soon can visits be scheduled?",
+    "How do member repair prices compare with written quotes from other companies?"
+   ],
+   "sources": [
+    {
+     "url": "https://petermanhvac.com/peterman-protection-club/",
+     "label": "Peterman Brothers Protection Club: $18/month and $36/month, $85 vs $0 diagnostic fee, 15% repair discount",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://williamscomfortair.com/true-comfort-membership/",
+     "label": "Williams Comfort Air True Comfort Membership",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.onehourheatandair.com/naperville/special-offers/",
+     "label": "One Hour Heating & Air Conditioning of Naperville special offers: club membership",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.reddit.com/r/indianapolis/comments/1wv0y7o/home_maintenance_membership/",
+     "label": "Reddit r/indianapolis, Home Maintenance Membership",
+     "retrieved_at": "2026-12-25",
+     "published": "2026-10-01"
+    },
+    {
+     "url": "https://nextdoor.com/p/Xpy6xWkPZDbW/",
+     "label": "Nextdoor post: Peterman Brothers whole house maintenance for a year, $250",
+     "retrieved_at": "2026-12-25",
+     "published": "2026-10-23"
+    },
+    {
+     "url": "https://www.dailywire.com/news/how-private-equity-is-ruining-hvac",
+     "label": "Daily Wire, 26 Oct 2026: service plans and recurring revenue",
+     "retrieved_at": "2026-12-25",
+     "published": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "id": "mt-07",
+   "title": "\"Before winter\" timing and rebate or utility-program framing",
+   "category": "Seasonal urgency / incentive framing",
+   "observed_window": "One Hour Meta ads started mid-September 2026 and were running as of 2026-10-05; furnace tune-up page read 2026-12-25.",
+   "pitch": "\"Replacing Before Winter? Check FastTrack First\". One Hour ads describe Evergy FastTrack rebates and an on-bill option for eligible Missouri customers. A Peterman tune-up page is headed \"A Furnace Tune-up That Tells You if It's Ready for Winter\".",
+   "how_it_works": "Cold-season timing raises the cost of waiting: a homeowner without heat feels pressure to decide quickly. Rebate and on-bill programs can be real savings, but the amount depends on the home, the equipment and program rules, as the ads themselves say. Separately, the federal Energy Efficient Home Improvement Credit (25C) applies only to property placed in service before December 31, 2025, so it is not available for 2026 installations.",
+   "manipulation": "Seasonal fear plus an incentive can make a replacement feel urgent and subsidized at once. If the rebate is presented before the full price, the homeowner may focus on the savings rather than the installed total.",
+   "red_flags": [
+    "A rebate amount is mentioned without the price before and after the rebate.",
+    "You are told a tax credit applies to a 2026 installation.",
+    "The decision is framed as now or a winter without heat."
+   ],
+   "ask_instead": [
+    "What is the installed price before and after any rebate?",
+    "Who applies for the rebate, and when is it paid?",
+    "Can the current system be repaired safely to get through the season while I compare quotes?"
+   ],
+   "sources": [
+    {
+     "url": "https://www.sprites.ai/one-hour-heating-and-air-conditioning-ads",
+     "label": "Sprites ad library: One Hour Heating & Air Conditioning Meta ads, FastTrack, \"Replacing Before Winter?\"",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://petermanhvac.com/heating/furnace-maintenance/",
+     "label": "Peterman Brothers furnace maintenance page: ready for winter",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.irs.gov/credits-deductions/energy-efficient-home-improvement-credit",
+     "label": "IRS: Energy Efficient Home Improvement Credit, placed in service before December 31, 2025",
+     "retrieved_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "mt-08",
+   "title": "Tier discounts: \"Deluxe or Better\" and good-better-best packages",
+   "category": "Tiered pricing",
+   "observed_window": "Live on One Hour offer pages read 2026-12-25.",
+   "pitch": "\"$1,400 off a complete Deluxe or Better system\". One Hour Cincinnati lists \"$500 off\" style system offers on other pages, and a BBB response describes options named \"Basic, Deluxe, and Premier\", each with more guarantees.",
+   "how_it_works": "The discount applies only to higher tiers, so getting it means buying the more expensive package. Guarantees attached to top tiers, such as the \"$500 No Frustration Guarantee\" that a company response said applied only to the Premier option, can push buyers upward.",
+   "manipulation": "A large dollar discount makes the higher tier look like the smart buy, even if a basic system meets the home's needs. Comparing tiers from one company replaces comparing prices across companies.",
+   "red_flags": [
+    "The discount only applies to certain tiers.",
+    "Tier names without model numbers or efficiency ratings.",
+    "Guarantees that only come with the top tier."
+   ],
+   "ask_instead": [
+    "What are the model numbers and efficiency ratings in each tier?",
+    "What is the price of each tier before and after the discount?",
+    "Which tier meets my home's needs, and why?"
+   ],
+   "sources": [
+    {
+     "url": "https://www.onehourheatandair.com/indianapolis/special-offers/",
+     "label": "One Hour Heating & Air Conditioning of Indianapolis special offers: $1,400 off a complete Deluxe or Better system",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.onehourheatandair.com/columbus/special-offers/",
+     "label": "One Hour Heating & Air Conditioning of Columbus special offers: full system, furnace only and AC only discounts",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.bbb.org/us/oh/cincinnati/profile/heating-and-air-conditioning/one-hour-heating-air-conditioning-0292-547/complaints#0292_547_22097162",
+     "label": "BBB complaint 0292_547_22097162 against One Hour Cincinnati; company response describes Basic, Deluxe and Premier options and the $500 No Frustration Guarantee",
+     "retrieved_at": "2026-12-25",
+     "published": "2024-08-05"
+    }
+   ]
+  },
+  {
+   "id": "mt-09",
+   "title": "Add-ons with a stated \"value\": duct cleaning, humidifiers, air-quality packages",
+   "category": "Add-on bundling",
+   "observed_window": "Live on company offer pages read 2026-12-25.",
+   "pitch": "\"$750 off New Carrier Air Conditioner and Payments As Low As $98 / Month + FREE DUCT Cleaning valued at $599\". Other pages list \"$250 Off Whole-Home Humidifier Installation\", \"10% Off ANY IAQ Package\", \"15% Off Any Indoor Air Quality Products\" and \"$50 Off Any Indoor Air Quality Product\".",
+   "how_it_works": "An add-on described as \"valued at $599\" sets a reference price that the homeowner may never have been charged. Bundling add-ons into an equipment offer makes the package look larger without showing the installed price. Add-on discounts are measured from the seller's own price.",
+   "manipulation": "A stated value makes a free extra feel like a big saving. Bundled extras can distract from the main question: what the equipment and installation cost.",
+   "red_flags": [
+    "A \"valued at\" figure with no evidence of that price being charged.",
+    "Add-ons offered before the equipment price is itemized.",
+    "Air-quality products recommended without a test result."
+   ],
+   "ask_instead": [
+    "What is the installed price of the equipment alone?",
+    "What would the add-on cost if bought separately?",
+    "Why is this add-on recommended for my home?"
+   ],
+   "sources": [
+    {
+     "url": "https://williamscomfortair.com/coupons/",
+     "label": "Williams Comfort Air coupons: FREE DUCT Cleaning valued at $599",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://petermanhvac.com/location/indianapolis/",
+     "label": "Peterman Brothers Indianapolis: $250 Off Whole-Home Humidifier Installation",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.onehourheatandair.com/indianapolis/special-offers/",
+     "label": "One Hour Heating & Air Conditioning of Indianapolis special offers: 10% Off ANY IAQ Package",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.onehourheatandair.com/cincinnati/special-offers/",
+     "label": "One Hour Heating & Air Conditioning of Cincinnati special offers: 15% Off Any Indoor Air Quality Products",
+     "retrieved_at": "2026-12-25"
+    },
+    {
+     "url": "https://www.onehourheatandair.com/op-clarence/special-offers/",
+     "label": "One Hour Elma NY special offers: $50 Off Any Indoor Air Quality Product",
+     "retrieved_at": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "mt-10",
+   "title": "From a service call to a replacement sale",
+   "category": "Repair-to-replacement upsell",
+   "observed_window": "Reporting published 2026-10-26, 2026-11-03 and 2026-12-18.",
+   "pitch": "The visit starts as a repair or maintenance call. Reporting in late 2026 describes technicians and sales staff under pressure to turn those visits into replacement sales.",
+   "how_it_works": "Americans for Financial Reform reported on December 18, 2026 that a former Horizon Services salesman testified a homeowner was sold a new $22,000 system after a technician diagnosed a failed compressor, when the real problem was a $15 breaker switch, and that technicians were warned they would be \"punished\" if they did not generate a sales lead on any ten-year-old unit. IBTimes wrote on November 3, 2026 that a low-cost inspection can lead to a five-figure replacement recommendation. The Daily Wire wrote on October 26, 2026 about pressure to replace rather than repair, quoting a former employee who said \"it's all about financing and next day install.\"",
+   "manipulation": "The homeowner cannot easily check a diagnosis made in their own basement, and a safety or age claim raises fear. When the person diagnosing is also rewarded for selling, a repairable problem can be presented as a reason to replace.",
+   "red_flags": [
+    "Replacement is recommended during a routine tune-up or repair visit.",
+    "You are told the unit is unsafe without a written test result.",
+    "A same-day or next-day install discount is offered."
+   ],
+   "ask_instead": [
+    "What exactly failed, and can I see the reading or the part?",
+    "What would the repair cost, in writing?",
+    "Can I get an independent second opinion before deciding?"
+   ],
+   "sources": [
+    {
+     "url": "https://ourfinancialsecurity.org/news/the-15-repair-that-became-a-22000-sale/",
+     "label": "Americans for Financial Reform, 18 Dec 2026: The $15 Repair That Became a $22,000 Sale",
+     "retrieved_at": "2026-12-25",
+     "published": "2026-12-18"
+    },
+    {
+     "url": "https://www.ibtimes.com/private-equity-home-services-customer-trust-3809349",
+     "label": "IBTimes, 3 Nov 2026: When Your Plumber Becomes a Salesperson",
+     "retrieved_at": "2026-12-25",
+     "published": "2026-11-03"
+    },
+    {
+     "url": "https://www.dailywire.com/news/how-private-equity-is-ruining-hvac",
+     "label": "Daily Wire, 26 Oct 2026: How Private Equity Is Ruining HVAC",
+     "retrieved_at": "2026-12-25",
+     "published": "2026-10-26"
+    }
+   ]
+  }
+ ]
+}

@@ -388,7 +388,7 @@ test("discovery files allow indexing signals and cite the person id", async () =
   assert.equal(lastmod("https://furnaceisntfree.com/the-numbers/"), "2026-11-05");
   assert.equal(lastmod("https://furnaceisntfree.com/how-the-offer-works/"), "2026-11-05");
   assert.equal(lastmod("https://furnaceisntfree.com/discount-reality-check/"), "2026-11-05");
-  assert.equal(lastmod("https://furnaceisntfree.com/"), "2026-11-06");
+  assert.equal(lastmod("https://furnaceisntfree.com/"), "2026-12-25");
   assert.equal(lastmod("https://furnaceisntfree.com/about/"), "2026-11-06");
   assert.equal(lastmod("https://furnaceisntfree.com/privacy/"), "2026-10-31");
   assert.equal(lastmod("https://furnaceisntfree.com/checklist/"), "2026-10-31");
@@ -937,13 +937,14 @@ test("RSS feed lists every public page on the apex", async () => {
     assert.ok(itemLinks.includes(loc), loc);
     assert.match(feed, new RegExp(`<guid isPermaLink="true">${loc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</guid>`));
   }
-  assert.equal(itemLinks[0], "https://furnaceisntfree.com/aziel/");
-  assert.match(feed, /<lastBuildDate>Fri, 20 Nov 2026 00:00:00 GMT<\/lastBuildDate>/);
+  assert.equal(itemLinks[0], "https://furnaceisntfree.com/"); // 2026-12-25 update: home shares the newest date and PATHS order puts it first
+  assert.match(feed, /<lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT<\/lastBuildDate>/);
   const storedContentDate = {
-    "/": "2026-11-06",
+    "/": "2026-12-25",
     "/how-the-offer-works/": "2026-11-05",
     "/the-numbers/": "2026-11-05",
-    "/compare-quotes/": "2026-10-31",
+    "/compare-quotes/": "2026-12-25",
+    "/marketing-tactics/": "2026-12-25",
     "/checklist/": "2026-10-31",
     "/repair-or-replace/": "2026-10-31",
     "/discount-reality-check/": "2026-11-05",

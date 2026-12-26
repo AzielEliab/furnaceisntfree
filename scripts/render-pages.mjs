@@ -187,6 +187,7 @@ const NAV = [
   ["How the Offer Works", "/how-the-offer-works/"],
   ["The Numbers", "/the-numbers/"],
   ["Compare Quotes", "/compare-quotes/"],
+  ["Marketing Tactics", "/marketing-tactics/"],
   ["Checklist", "/checklist/"],
   ["Evidence", "/evidence/"],
   ["About", "/about/"],
@@ -198,6 +199,7 @@ const FOOTER = [
   ["How the Offer Works", "/how-the-offer-works/"],
   ["The Numbers", "/the-numbers/"],
   ["Compare Quotes", "/compare-quotes/"],
+  ["Marketing Tactics", "/marketing-tactics/"],
   ["Checklist", "/checklist/"],
   ["Repair or Replace", "/repair-or-replace/"],
   ["Discount Reality Check", "/discount-reality-check/"],
@@ -361,7 +363,26 @@ function graphDocument() {
         isPartOf: { "@id": WEBSITE_ID },
         relatedLink: SISTER_LINKS
       },
-      faq
+      faq,
+      {
+        "@type": "CollectionPage",
+        "@id": `${CANONICAL_ORIGIN}/marketing-tactics/#webpage`,
+        url: `${CANONICAL_ORIGIN}/marketing-tactics/`,
+        name: pages.find((page) => page.path === "/marketing-tactics/")?.title,
+        isPartOf: { "@id": WEBSITE_ID },
+        author: { "@id": PERSON_ID },
+        dateModified: "2026-12-25",
+        hasPart: tacticsData.tactics.map((t) => ({ "@type": "WebPageElement", "@id": `${CANONICAL_ORIGIN}/marketing-tactics/#${t.id}`, name: t.title }))
+      },
+      {
+        "@type": "Dataset",
+        "@id": `${CANONICAL_ORIGIN}/compare-quotes/#customer-posts`,
+        name: consumerData.meta.title,
+        url: `${CANONICAL_ORIGIN}/compare-quotes/#consumer-quotes`,
+        creator: { "@id": PERSON_ID },
+        isAccessibleForFree: true,
+        distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${CANONICAL_ORIGIN}/data/consumer-quotes.json` }]
+      }
     ]
   };
 }
@@ -444,6 +465,19 @@ function identityFaq(url) {
   };
 }
 
+function breadcrumb(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, p], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: p === "/" ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}${p}`
+    }))
+  };
+}
+
 function pageGraph(page) {
   const url = page.path === "/" ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}${page.path}`;
   const type = page.path === "/about/" ? "AboutPage" : "WebPage";
@@ -488,7 +522,9 @@ function pageGraph(page) {
   const person = personNode();
   const graphs = [webpage, website, person];
   if (IDENTITY_PATHS.has(page.path)) graphs.push(identityFaq(url));
-  if (page.jsonldExtra) graphs.push(page.jsonldExtra);
+  const extra = typeof page.jsonldExtra === "function" ? page.jsonldExtra() : page.jsonldExtra;
+  if (Array.isArray(extra)) graphs.push(...extra);
+  else if (extra) graphs.push(extra);
   return graphs;
 }
 
@@ -529,14 +565,17 @@ function moneyField(id, name, label) {
   </div>`;
 }
 
+const consumerData = JSON.parse(readFileSync(path.join(publicDir, "data", "consumer-quotes.json"), "utf8"));
+const tacticsData = JSON.parse(readFileSync(path.join(publicDir, "data", "marketing-tactics-2026.json"), "utf8"));
+const CQ_COUNT = consumerData.entries.length;
 const pages = [];
 
 pages.push({
   path: "/",
-  title: "The Furnace Isn't Free | HVAC quote transparency",
-  updated: "2026-11-06",
+  title: "Free Furnace With AC Offers & HVAC Quotes Explained | The Furnace Isn't Free",
+  updated: "2026-12-25",
   description:
-    "A homeowner guide to free-furnace promotions. Separate the headline from equipment price, allowance, installation, and the total installed price.",
+    "Got a “free furnace” with AC, a $49 or $59 tune-up, or a monthly-payment offer? See what HVAC quotes leave out, with cited customer posts and 10 marketing tactics.",
   body: `<section class="hero">
     <div class="hero-grid">
       <div>
@@ -588,7 +627,33 @@ pages.push({
       <article class="card"><h3>Compare up to three quotes</h3><p>Flag missing scope. No automatic winner.</p><a class="btn secondary" href="/compare-quotes/">Compare quotes</a></article>
       <article class="card"><h3>Repair or replace</h3><p>Build questions for a technician. This page will not diagnose the unit.</p><a class="btn secondary" href="/repair-or-replace/">Build questions</a></article>
     </div>
-  </section>`
+  </section>
+  <section class="wrap prose" id="quotes-and-tactics">
+    <h2>HVAC quotes, promos and marketing tactics homeowners ask about</h2>
+    <p>Homeowners search for the offers they were shown: a <a href="/marketing-tactics/#mt-02">free furnace with a new AC or complete system</a>, a <a href="/marketing-tactics/#mt-01">$49, $53 or $59 furnace tune-up</a>, <a href="/marketing-tactics/#mt-03">monthly payment financing teasers</a>, and <a href="/marketing-tactics/#mt-04">limited-time coupons</a>. The <a href="/marketing-tactics/">marketing tactics page</a> takes ${tacticsData.tactics.length} of these offers apart: what the pitch says, how the math works, and what to ask instead.</p>
+    <h3>Peterman Brothers, Williams Comfort Air and One Hour quotes from customers</h3>
+    <p>The <a href="/compare-quotes/#consumer-quotes">compare quotes page</a> collects ${CQ_COUNT} cited customer posts about Peterman Brothers, Williams Comfort Air and One Hour Heating &amp; Air Conditioning quotes, complaints, membership prices and reviews, each linked to its source. They sit next to <a href="/compare-quotes/#regional-quotes">2026 regional reference prices</a> and the side-by-side quote comparison tool.</p>
+    <ul class="link-list">
+      <li><a href="/compare-quotes/#consumer-quotes">Customer-reported HVAC quotes and reviews (${CQ_COUNT} cited posts)</a></li>
+      <li><a href="/marketing-tactics/">10 HVAC marketing tactics from late 2026, explained</a></li>
+      <li><a href="/discount-reality-check/">Check a discount or coupon offer</a></li>
+      <li><a href="/checklist/">Homeowner checklist before you sign</a></li>
+    </ul>
+  </section>`,
+  jsonldExtra: () => [
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${CANONICAL_ORIGIN}/#homeowner-guides`,
+      name: "HVAC quotes, promos and marketing tactics",
+      itemListElement: [
+        ["Customer-reported HVAC quotes and reviews", "/compare-quotes/#consumer-quotes"],
+        ["HVAC marketing tactics from late 2026", "/marketing-tactics/"],
+        ["Discount reality check", "/discount-reality-check/"],
+        ["Homeowner checklist", "/checklist/"]
+      ].map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, url: `${CANONICAL_ORIGIN}${p}` }))
+    }
+  ]
 });
 
 pages.push({
@@ -779,7 +844,6 @@ function regionalSection() {
   </section>`;
 }
 
-const consumerData = JSON.parse(readFileSync(path.join(publicDir, "data", "consumer-quotes.json"), "utf8"));
 
 function consumerCard(e) {
   const shot = e.screenshot
@@ -815,7 +879,7 @@ function consumerSection() {
   return `<section id="consumer-quotes" class="consumer" aria-labelledby="cq-title">
     <p class="kicker">Customer-reported, cited</p>
     <h2 id="cq-title">What customers say they were quoted: ${consumerData.entries.length} cited posts</h2>
-    <p class="lede">Public posts from Reddit, BBB complaints and Angi reviews that mention Peterman Brothers, Williams Comfort Air or One Hour Heating &amp; Air Conditioning, most with a dollar figure. Each card quotes a short excerpt word for word and links to the original post.</p>
+    <p class="lede">Public posts from Reddit, BBB complaints, Angi reviews and Nextdoor that mention Peterman Brothers, Williams Comfort Air or One Hour Heating &amp; Air Conditioning, most with a dollar figure. Each card quotes a short excerpt word for word and links to the original post.</p>
     <div class="callout cq-disclaimer"><p><strong>These are individual customer posts, not verified by furnaceisntfree.com.</strong> They are quoted for public-interest commentary on how HVAC quotes are presented. The companies may dispute them, and several BBB complaints carry a company response or were marked resolved. A post is one person's account of one job, not a price list. Names, faces, addresses, phone numbers and emails are left out or blacked out. <a href="/data/consumer-quotes.json">Read the raw data file</a>.</p></div>
     <p class="fine">${count("company", "Peterman Brothers")} Peterman Brothers · ${count("company", "Williams Comfort Air")} Williams Comfort Air · ${count("company", "One Hour Heating & Air Conditioning")} One Hour · ${count("type", "complaint")} complaints · ${count("type", "quote")} quotes · ${count("type", "question")} questions · ${count("type", "praise")} praise. Posts with a dollar figure also appear in the chart above as “Customer-reported”.</p>
     <div class="cq-filters" role="group" aria-label="Filter customer posts" data-cq-filters hidden>
@@ -831,19 +895,26 @@ function consumerSection() {
     <div class="cq-grid" data-cq="grid">
       ${entries.map(consumerCard).join("\n      ")}
     </div>
+    <p>Seeing a cheap tune-up, a free-furnace bundle or a monthly-payment offer in one of these posts? <a href="/marketing-tactics/">See how 10 HVAC marketing tactics work</a>, or use the <a href="/checklist/">homeowner checklist</a> before you sign.</p>
     <p class="fine">Collected ${esc(consumerData.meta.retrieved_at)}. Sources tried that could not be read are listed in the data file. Reddit pages could not be loaded directly, so Reddit cards have no screenshot unless an archived snapshot was available.</p>
   </section>`;
 }
 
 pages.push({
   path: "/compare-quotes/",
-  title: "Compare HVAC quotes side by side | No automatic winner",
+  title: "Compare HVAC Quotes: Peterman Brothers, Williams Comfort Air & One Hour",
+  updated: "2026-12-25",
   description:
-    "Compare up to three furnace and AC quotes. Missing scope is flagged. Contractors are not ranked.",
+    `Compare up to three HVAC quotes side by side, see 2026 regional prices, and read ${CQ_COUNT} cited customer posts on Peterman Brothers, Williams Comfort Air and One Hour quotes.`,
   body: `<article class="wrap">
     <p class="kicker">Scope, not a scoreboard</p>
     <h1>Compare quotes</h1>
     <p class="lede">Put up to three written offers next to each other. The page marks what is missing and what does not match. It will not pick a contractor.</p>
+    <nav class="on-this-page" aria-label="On this page"><ul>
+      <li><a href="#regional-quotes">2026 regional HVAC prices</a></li>
+      <li><a href="#consumer-quotes">${CQ_COUNT} cited customer posts: Peterman Brothers, Williams Comfort Air, One Hour</a></li>
+      <li><a href="/marketing-tactics/">HVAC marketing tactics behind tune-up, free-furnace and monthly-payment offers</a></li>
+    </ul></nav>
     <div id="workspace" class="grid-3">${quoteCards()}</div>
     <div class="actions">
       <button class="btn" type="button" id="compare-run">Check scope</button>
@@ -857,7 +928,128 @@ pages.push({
     ${feedback("compare-feedback", "quote-compare")}
     <h2>Usefulness on this server</h2>
     <div class="meter" data-meter><p>Loading counts…</p></div>
-  </article>`
+  </article>`,
+  jsonldExtra: () => {
+    const url = `${CANONICAL_ORIGIN}/compare-quotes/`;
+    return [
+      {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "@id": `${url}#customer-posts`,
+        name: consumerData.meta.title,
+        description: `${CQ_COUNT} cited public customer posts about Peterman Brothers, Williams Comfort Air and One Hour Heating & Air Conditioning quotes, complaints, questions and reviews. Individual accounts, not verified by furnaceisntfree.com.`,
+        url: `${url}#consumer-quotes`,
+        creator: { "@id": PERSON_ID },
+        isAccessibleForFree: true,
+        keywords: ["HVAC quotes", "Peterman Brothers", "Williams Comfort Air", "One Hour Heating & Air Conditioning", "customer complaints"],
+        distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${CANONICAL_ORIGIN}/data/consumer-quotes.json` }]
+      },
+      breadcrumb([["Home", "/"], ["Compare quotes", "/compare-quotes/"]])
+    ];
+  }
+});
+
+const TACTIC_FAQ = [
+  {
+    q: "Is a $49 or $59 furnace tune-up really that cheap?",
+    a: "The tune-up price is the price of the visit. Repairs or replacements recommended during the visit are priced separately, so ask what is included and ask for any findings and prices in writing before you decide."
+  },
+  {
+    q: "Is a free furnace with a new AC really free?",
+    a: "Not necessarily. In the offer quoted on this page, the free furnace requires installation of a full HVAC system and is a credit for the furnace unit only, not labor, installation, warranty or accessories. Ask for the total installed price of the full system and the price of replacing only what needs replacing."
+  },
+  {
+    q: "What should I ask about a monthly-payment HVAC offer?",
+    a: "Ask for the total installed cash price, the APR, the term in months, and the total of all payments. A monthly payment is not the installed price."
+  },
+  {
+    q: "Where can I read customer posts about Peterman Brothers, Williams Comfort Air and One Hour quotes?",
+    a: `The compare quotes page lists ${CQ_COUNT} cited customer posts about Peterman Brothers, Williams Comfort Air and One Hour Heating & Air Conditioning, each linked to its source. They are individual accounts, not verified by this site.`
+  }
+];
+
+function tacticCard(t, index) {
+  const list = (items) => `<ul>${items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`;
+  const sources = t.sources
+    .map((src) => `<li><a href="${esc(src.url)}" rel="noopener noreferrer nofollow" target="_blank">${esc(src.label)}</a>${src.published ? ` <span class="fine">(${esc(src.published)})</span>` : ""}</li>`)
+    .join("");
+  return `<article class="mt-card" id="${esc(t.id)}" aria-labelledby="${esc(t.id)}-title">
+      <p class="mt-top"><span class="cq-badge">Tactic ${index + 1}</span> <span class="mt-cat">${esc(t.category)}</span></p>
+      <h3 id="${esc(t.id)}-title">${esc(t.title)}</h3>
+      <p class="fine">Observed: ${esc(t.observed_window)}</p>
+      <h4>What the pitch says</h4>
+      <p>${esc(t.pitch)}</p>
+      <h4>How the math &amp; funnel actually work</h4>
+      <p>${esc(t.how_it_works)}</p>
+      <h4>How it manipulates the homeowner</h4>
+      <p>${esc(t.manipulation)}</p>
+      <div class="mt-cols">
+        <div><h4>Red flags to spot</h4>${list(t.red_flags)}</div>
+        <div><h4>What to ask instead</h4>${list(t.ask_instead)}</div>
+      </div>
+      <h4>Sources</h4>
+      <ul class="mt-sources">${sources}</ul>
+    </article>`;
+}
+
+pages.push({
+  path: "/marketing-tactics/",
+  title: "HVAC Marketing Tactics: $49 Tune-Ups, Free Furnace Deals & Monthly Payments",
+  updated: "2026-12-25",
+  description:
+    "10 HVAC marketing tactics from late 2026 explained: $49 and $53 tune-ups, free furnace with AC offers, monthly-payment financing, memberships and limited-time coupons.",
+  body: `<article class="wrap tactics">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Marketing tactics</li></ol></nav>
+    <p class="kicker">Late 2026 offers, taken apart</p>
+    <h1>HVAC marketing tactics: how tune-up, free-furnace and monthly-payment offers work</h1>
+    <p class="lede">${tacticsData.tactics.length} HVAC marketing tactics seen in public offers and reporting from ${esc(tacticsData.meta.observed_window)}, including offers from Peterman Brothers, Williams Comfort Air and One Hour Heating &amp; Air Conditioning. For each one: what the pitch says, how the math and funnel actually work, how it manipulates the homeowner, red flags, and what to ask instead.</p>
+    <div class="callout cq-disclaimer"><p><strong>Disclaimer:</strong> ${esc(tacticsData.meta.disclaimer)}</p></div>
+    <nav class="on-this-page" aria-label="The 10 tactics"><h2>The ${tacticsData.tactics.length} tactics</h2><ol>
+      ${tacticsData.tactics.map((t) => `<li><a href="#${esc(t.id)}">${esc(t.title)}</a></li>`).join("\n      ")}
+    </ol></nav>
+    <div class="mt-list">
+      ${tacticsData.tactics.map(tacticCard).join("\n      ")}
+    </div>
+    <section class="prose" id="tactics-faq" aria-labelledby="tactics-faq-title">
+      <h2 id="tactics-faq-title">Questions homeowners ask about these offers</h2>
+      ${TACTIC_FAQ.map((item) => `<h3>${esc(item.q)}</h3>\n      <p>${esc(item.a)}</p>`).join("\n      ")}
+    </section>
+    <section class="prose">
+      <h2>Check the offer against real quotes</h2>
+      <p>Compare what customers report paying on the <a href="/compare-quotes/#consumer-quotes">cited customer posts page</a>, put your own quotes side by side with the <a href="/compare-quotes/">quote comparison tool</a>, break down a free-furnace offer with the <a href="/the-numbers/#calculator">furnace cost calculator</a>, and take the <a href="/checklist/">homeowner checklist</a> to the appointment. <a href="/data/marketing-tactics-2026.json">Read the raw tactics data</a>.</p>
+    </section>
+    <p class="fine">Sources read ${esc(tacticsData.meta.retrieved_at)}. Offers change by location and date.</p>
+    <h2>Usefulness on this server</h2>
+    <div class="meter" data-meter><p>Loading counts…</p></div>
+  </article>`,
+  jsonldExtra: () => {
+    const url = `${CANONICAL_ORIGIN}/marketing-tactics/`;
+    return [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: "HVAC marketing tactics: how tune-up, free-furnace and monthly-payment offers work",
+        description: tacticsData.meta.disclaimer,
+        url,
+        inLanguage: "en",
+        dateModified: "2026-12-25",
+        author: { "@id": PERSON_ID },
+        publisher: { "@id": PERSON_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntityOfPage: { "@id": `${url}#webpage` },
+        citation: [...new Set(tacticsData.tactics.flatMap((t) => t.sources.map((src) => src.url)))]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        url,
+        mainEntity: TACTIC_FAQ.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } }))
+      },
+      breadcrumb([["Home", "/"], ["Marketing tactics", "/marketing-tactics/"]])
+    ];
+  }
 });
 
 const checklistItems = [
@@ -1472,6 +1664,11 @@ It does not decide whether a furnace is safe.
 ## Pages
 ${PATHS.map((pagePath) => `- ${pagePath === "/" ? CANONICAL_ORIGIN + "/" : CANONICAL_ORIGIN + pagePath}`).join("\n")}
 
+## Customer posts and marketing tactics (added 2026-12-25)
+- ${CANONICAL_ORIGIN}/compare-quotes/#consumer-quotes lists ${CQ_COUNT} cited public customer posts about Peterman Brothers, Williams Comfort Air and One Hour Heating & Air Conditioning quotes, complaints, membership prices and reviews. Data: ${CANONICAL_ORIGIN}/data/consumer-quotes.json. These are individual customer accounts, not checked by this site, and the companies may dispute them.
+- ${CANONICAL_ORIGIN}/marketing-tactics/ explains ${tacticsData.tactics.length} HVAC marketing tactics seen in public offers and reporting from ${tacticsData.meta.observed_window}, such as low-price tune-ups, free-furnace-with-complete-system offers, monthly-payment financing teasers, limited-time coupons, memberships and add-ons. Data: ${CANONICAL_ORIGIN}/data/marketing-tactics-2026.json. Consumer-education analysis, not legal advice.
+- Other guides on this site explain offer structure in general terms.
+
 ## Feed
 RSS 2.0: ${CANONICAL_ORIGIN}${FEED_PATH}
 Content type: application/rss+xml; charset=utf-8
@@ -1557,6 +1754,30 @@ const cite = {
     publisher: { "@id": PERSON_ID }
   },
   reviewed: REVIEWED,
+  pages: PATHS.map((pagePath) => {
+    const page = pages.find((item) => item.path === pagePath);
+    return {
+      url: pagePath === "/" ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}${pagePath}`,
+      title: page ? page.title : null,
+      updated: page ? contentDate(page) : REVIEWED
+    };
+  }),
+  datasets: [
+    {
+      url: `${CANONICAL_ORIGIN}/data/consumer-quotes.json`,
+      page: `${CANONICAL_ORIGIN}/compare-quotes/#consumer-quotes`,
+      name: consumerData.meta.title,
+      count: CQ_COUNT,
+      updated: "2026-12-25"
+    },
+    {
+      url: `${CANONICAL_ORIGIN}/data/marketing-tactics-2026.json`,
+      page: `${CANONICAL_ORIGIN}/marketing-tactics/`,
+      name: tacticsData.meta.title,
+      count: tacticsData.tactics.length,
+      updated: "2026-12-25"
+    }
+  ],
   doors_checked: DOORS_CHECKED,
   note: "One project in the Aziel Eliab ecosystem. Person @id is the single person node. alternateName values are that same person. Official hubs are subjectOf and sameAs. They are not extra @id values. This file does not restate other projects' catalogs. furnaceisntfree.com is live and deployed. Search-engine indexing is unconfirmed. MirageGrid is mesh-only and public_icann is false. Trades Runtime does not state live_backends or pilot_started."
 };
